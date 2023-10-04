@@ -32,9 +32,9 @@
 > * u : Permissions utilisateur
 > * g : Permissions de groupe
 > * o : Permissions d’autre
-> * + : Ajouté des permissions
-> * - : Retiré des permissions
-> * = : Définir exactement les permissions
+> * "+" : Ajouté des permissions
+> * "-" : Retiré des permissions
+> * "=" : Définir exactement les permissions
 
 
 * **chown :** Change l’utilisateur propriétaire du fichier
