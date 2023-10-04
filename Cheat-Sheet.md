@@ -1,28 +1,28 @@
 # Dossiers et fichiers :
-ls : Affiche les fichiers et dossiers
--l : Affiche avec des informations détaillés 
--a : Affiche les fichiers et dossiers caché
--h : Affiche les informations sous un format lisible -l : Affiche avec des informations détaillés 
--a : Affiche les fichiers et dossiers caché
--h : Affiche les informations sous un format lisible 
-cd : Change de dossier
-pwd : Affiche le dossier courant
-mkdir : Crée un nouveau dossier
-rm : Efface des fichiers ou dossier
--r : Efface le dossier et son contenu
--f : Efface sans confirmer
-cp : Copie les fichiers ou dossiers
--r : Copie aussi le contenu du dossier
-mv : Déplace ou change le nom d’un fichier ou dossier
-touch : Crée un fichier vide
-cat : Affiche le contenu d’un fichier
-head : Affiche les première lignes d’un fichier
--n : Spécifie la quantité de lignes à afficher
-tail : Affiche les dernières lignes d’un fichier
--n : Spécifie la quantité de lignes à afficher
-find : Cherche des fichiers ou dossiers
--name : Cherche par nom de fichier
--type : Cherche par type de fichier
+**ls :** Affiche les fichiers et dossiers
+**-l :** Affiche avec des informations détaillés 
+**-a :** Affiche les fichiers et dossiers caché
+**-h :** Affiche les informations sous un format lisible -l : Affiche avec des informations détaillés 
+**-a :** Affiche les fichiers et dossiers caché
+**-h :** Affiche les informations sous un format lisible 
+**cd :** Change de dossier
+**pwd :** Affiche le dossier courant
+**mkdir :** Crée un nouveau dossier
+**rm :** Efface des fichiers ou dossier
+**-r :** Efface le dossier et son contenu
+**-f :** Efface sans confirmer
+**cp :** Copie les fichiers ou dossiers
+**-r :** Copie aussi le contenu du dossier
+**mv :** Déplace ou change le nom d’un fichier ou dossier
+**touch :** Crée un fichier vide
+**cat :** Affiche le contenu d’un fichier
+**head :** Affiche les première lignes d’un fichier
+**-n :** Spécifie la quantité de lignes à afficher
+**tail :** Affiche les dernières lignes d’un fichier
+**-n :** Spécifie la quantité de lignes à afficher
+**find :** Cherche des fichiers ou dossiers
+**-name :** Cherche par nom de fichier
+**-type :** Cherche par type de fichier
 
 # Permission :
 chmod : Change les permissions d’un fichier
