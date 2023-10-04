@@ -1,10 +1,12 @@
 # Dossiers et fichiers :
 * **ls :** Affiche les fichiers et dossiers
-* * **-l :** Affiche avec des informations détaillés 
-* * **-a :** Affiche les fichiers et dossiers caché
-* * **-h :** Affiche les informations sous un format lisible -l : Affiche avec des informations détaillés 
-* * **-a :** Affiche les fichiers et dossiers caché
-* * **-h :** Affiche les informations sous un format lisible 
+**-l :** Affiche avec des informations détaillés 
+**-a :** Affiche les fichiers et dossiers caché
+**-h :** Affiche les informations sous un format lisible -l : Affiche avec des informations détaillés 
+**-a :** Affiche les fichiers et dossiers caché
+**-h :** Affiche les informations sous un format lisible 
+***
+
 * **cd :** Change de dossier
 * **pwd :** Affiche le dossier courant
 * **mkdir :** Crée un nouveau dossier
