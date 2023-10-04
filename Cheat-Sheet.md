@@ -12,14 +12,14 @@
 > * **-r :** Efface le dossier et son contenu
 > * **-f :** Efface sans confirmer
 * **cp :** Copie les fichiers ou dossiers
-* > **-r :** Copie aussi le contenu du dossier
+> * **-r :** Copie aussi le contenu du dossier
 * **mv :** Déplace ou change le nom d’un fichier ou dossier
 * **touch :** Crée un fichier vide
 * **cat :** Affiche le contenu d’un fichier
 * **head :** Affiche les première lignes d’un fichier
-* > **-n :** Spécifie la quantité de lignes à afficher
+> * **-n :** Spécifie la quantité de lignes à afficher
 * **tail :** Affiche les dernières lignes d’un fichier
-* > **-n :** Spécifie la quantité de lignes à afficher
+> * **-n :** Spécifie la quantité de lignes à afficher
 * **find :** Cherche des fichiers ou dossiers
 > * **-name :** Cherche par nom de fichier
 > * **-type :** Cherche par type de fichier
