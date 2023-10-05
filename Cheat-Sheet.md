@@ -1,7 +1,7 @@
 # Dossiers et fichiers
 * **ls :** Affiche les fichiers et dossiers
-> * -l : Affiche avec des informations détaillés 
-> * -a : Affiche les fichiers et dossiers caché
+> * **-l :** Affiche avec des informations détaillés 
+> * **-a :** Affiche les fichiers et dossiers caché
 > * -h : Affiche les informations sous un format lisible
 
 * **cd :** Change de dossier
