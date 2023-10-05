@@ -39,7 +39,7 @@
 > * **u :** Permissions utilisateur
 > * **g :** Permissions de groupe
 > * **o :** Permissions d’autre
-> * **"+" :** Ajouté des permissions
+> * **+ :** Ajouté des permissions
 > * **"-" :** Retiré des permissions
 > * **"=" :** Définir exactement les permissions
 
@@ -137,6 +137,6 @@
 # Gestion de service
 * **systemctl :** Exécute une commande en contrôlant le système systemd et gère le gestionnaire de services
 * **systemctl list-unit-files :** Liste l’ensemble des fichiers du système
-> * **-type  :** Liste uniquement les fichiers d’uncertain type
+> * **-type  :** Liste uniquement les fichiers d’un certain type
 * **systemctl start :** Démarre une unité ou un service au sein du système
 * **xxx.target :** Fichier qui comprend un groupe de plusieurs unités ou services ; permet de cibler des groupes entier d’unité d’un coup
