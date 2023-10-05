@@ -2,46 +2,46 @@
 * **ls :** Affiche les fichiers et dossiers
 > * **-l :** Affiche avec des informations détaillés 
 > * **-a :** Affiche les fichiers et dossiers caché
-> * -h : Affiche les informations sous un format lisible
+> * **-h :** Affiche les informations sous un format lisible
 
 * **cd :** Change de dossier
 * **pwd :** Affiche le dossier courant
 * **mkdir :** Crée un nouveau dossier
 * **rm :** Efface des fichiers ou dossier
-> * -r : Efface le dossier et son contenu
-> * -f : Efface sans confirmer
-> * -d : Efface un dossier vide
+> * **-r :** Efface le dossier et son contenu
+> * **-f :** Efface sans confirmer
+> * **-d :** Efface un dossier vide
 
 * **cp :** Copie les fichiers ou dossiers
-> * -r : Copie aussi le contenu du dossier
+> * **-r :** Copie aussi le contenu du dossier
 
 * **mv :** Déplace ou change le nom d’un fichier ou dossier
 * **touch :** Crée un fichier vide
 * **cat :** Affiche le contenu d’un fichier
 * **head :** Affiche les première lignes d’un fichier
-> * -n : Spécifie la quantité de lignes à afficher
+> * **-n :** Spécifie la quantité de lignes à afficher
 
 * **tail :** Affiche les dernières lignes d’un fichier
-> * -n : Spécifie la quantité de lignes à afficher
+> * **-n :** Spécifie la quantité de lignes à afficher
 
 * **find :** Cherche des fichiers ou dossiers
-> * -name : Cherche par nom de fichier
-> * -type : Cherche par type de fichier
+> * **-name :** Cherche par nom de fichier
+> * **-type :** Cherche par type de fichier
 
 * **vi(m) :** Ouvre un fichier sous l’utilitaire d’écriture VIM
-> * I : Éditer le fichier
-> * ESC : Revenir au menu
-> * W : Sauvegarder le fichier
-> * Q : Quitter le fichier
+> * **I :** Éditer le fichier
+> * **ESC :** Revenir au menu
+> * **W :** Sauvegarder le fichier
+> * **Q :** Quitter le fichier
 
 # Permission
 * **chmod :** Change les permissions d’un fichier
-> * u : Permissions utilisateur
-> * g : Permissions de groupe
-> * o : Permissions d’autre
-> * "+" : Ajouté des permissions
-> * "-" : Retiré des permissions
-> * "=" : Définir exactement les permissions
+> * **u :** Permissions utilisateur
+> * **g :** Permissions de groupe
+> * **o :** Permissions d’autre
+> * **"+" :** Ajouté des permissions
+> * **"-" :** Retiré des permissions
+> * **"=" :** Définir exactement les permissions
 
 
 * **chown :** Change l’utilisateur propriétaire du fichier
@@ -52,40 +52,40 @@
 
 # Processus
 * **ps :** Affiche les processus actif
-> * aux : Affiche tous les processus
-> * -e : Affiche les processus en utilisant la syntaxe standard
-> * -ejH : Affiche un arbre des processus actifs sur le système
+> * **aux :** Affiche tous les processus
+> * **-e :** Affiche les processus en utilisant la syntaxe standard
+> * **-ejH :** Affiche un arbre des processus actifs sur le système
 
 * **kill :** Termine un processus
-> * -9 : Force la terminaison d’un processus
+> * **-9 :** Force la terminaison d’un processus
 
 * **pkill :** Termine un processus basé sur son nom
 * **pgrep :** Affiche les processus selon leur nom
 * **grep :** Cherche un pattern ou une expression dans un fichier et affiche la ligne correspondante
-> * -i : Ignore les majuscules
-> * -v : Affiche les lignes qui ne corresponde pas
-> * -r ou -R : Cherche le contenu de dossier
-> * -l : Affiche seulement le nom des fichiers avec un contenu correspondant
-> * -n : Affiche le numéro de la ligne à côté de la ligne correspondante
-> * -w : Cherche une correspondance complète du mot et non seulement une partie
-> * -c : Conte le nombre de ligne au lieu de les affiché
-> * -e : Spécifie plusieurs pattern a cherché 
-> * -A : Affiche des lignes après la ligne correspondante
-> * -B : Affiche des lignes avant la ligne correspondante
-> * -C : Affiche des lignes avant et après la ligne correspondante
+> * **-i :** Ignore les majuscules
+> * **-v :** Affiche les lignes qui ne corresponde pas
+> * **-r ou -R :** Cherche le contenu de dossier
+> * **-l :** Affiche seulement le nom des fichiers avec un contenu correspondant
+> * **-n :** Affiche le numéro de la ligne à côté de la ligne correspondante
+> * **-w :** Cherche une correspondance complète du mot et non seulement une partie
+> * **-c :** Conte le nombre de ligne au lieu de les affiché
+> * **-e :** Spécifie plusieurs pattern a cherché 
+> * **-A :** Affiche des lignes après la ligne correspondante
+> * **-B :** Affiche des lignes avant la ligne correspondante
+> * **-C :** Affiche des lignes avant et après la ligne correspondante
 
 # Information système
 * **uname :** Affiche des informations systèmes
-> * -a : Affiche toutes les informations
+> * **-a :** Affiche toutes les informations
 
 * **whoami :** Affiche l’utilisateur actuelle
 
 # Installation
 * **sudo :** Exécute une commande comme administrateur
 * **apt :** 
-> * install : Installe un package
-> * update : Met à jour un package
-> * list : Affiche une liste de tous les packages installés sur le système et de leur version
+> * **install :** Installe un package
+> * **update :** Met à jour un package
+> * **list :** Affiche une liste de tous les packages installés sur le système et de leur version
 
 # Réseau
 * **ifconfig :** Affiche les informations des interfaces réseau
@@ -95,7 +95,7 @@
 * **route :** Affiche la table de routage disponible du système
 * **traceroute :** Affiche la liste des réseaux nécessaire au ping entre le système et l’interface ciblé
 * **netstat :** Affiche les connexions réseau et leur statistiques 
-> * -lnptu : Affiche tous les ports actifs et les écoute de connexion TCP et UDP
+> * **-lnptu :** Affiche tous les ports actifs et les écoute de connexion TCP et UDP
 
 * **telnet :** Établit une connexion TELNET avec une interface distante
 * **ssh :** Se connecté en toute sécurité a un autre appareil
@@ -137,6 +137,6 @@
 # Gestion de service
 * **systemctl :** Exécute une commande en contrôlant le système systemd et gère le gestionnaire de services
 * **systemctl list-unit-files :** Liste l’ensemble des fichiers du système
-> * -type  : Liste uniquement les fichiers d’uncertain type
+> * **-type  :** Liste uniquement les fichiers d’uncertain type
 * **systemctl start :** Démarre une unité ou un service au sein du système
 * **xxx.target :** Fichier qui comprend un groupe de plusieurs unités ou services ; permet de cibler des groupes entier d’unité d’un coup
