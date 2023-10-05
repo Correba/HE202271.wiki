@@ -58,6 +58,8 @@
 
 * **kill :** Termine un processus
 > * **-9 :** Force la terminaison d’un processus
+> * **-s :** Envoie un certain signal (une action) au processus
+> * **-l :** Affiche la liste des signaux possibles
 
 * **pkill :** Termine un processus basé sur son nom
 * **pgrep :** Affiche les processus selon leur nom
@@ -91,6 +93,8 @@
 * **ifconfig :** Affiche les informations des interfaces réseau
 * **ip addr :** Affiche les adresses ip des interfaces du système
 * **ping :** Envoie une requête ICMP a un autre appareil pour vérifier la connexion
+> * **-i :** Sépare chaque paquet par un intervalle de temps
+
 * **arp :** Affiche la table ARP du système (ensemble des adresses MAC contenu dans la machine)
 * **route :** Affiche la table de routage disponible du système
 * **traceroute :** Affiche la liste des réseaux nécessaire au ping entre le système et l’interface ciblé
@@ -112,6 +116,8 @@
 * **cmd &> fichier :** Envoie tous les output de la commande au fichier
 * **cmd 1>&2 :** Stdout d’une commande est envoyé au même endroit que stderr
 * **cmd >> fichier :** Ajoute l’output a la fin du fichier (append)
+* **cmd1 | cmd2 :** Applique le résultat de cmd1 comme paramètre de cmd2
+* **cmd1 && cmd2 :** Exécute cmd2 si cmd1 ne produit pas d’erreurs
 
 # Fichiers de configuration
 * **/etc :** Configuration du système (répertoire)
@@ -137,6 +143,6 @@
 # Gestion de service
 * **systemctl :** Exécute une commande en contrôlant le système systemd et gère le gestionnaire de services
 * **systemctl list-unit-files :** Liste l’ensemble des fichiers du système
-> * **-type  :** Liste uniquement les fichiers d’un certain type
+> * **--type  :** Liste uniquement les fichiers d’un certain type
 * **systemctl start :** Démarre une unité ou un service au sein du système
 * **xxx.target :** Fichier qui comprend un groupe de plusieurs unités ou services ; permet de cibler des groupes entier d’unité d’un coup
