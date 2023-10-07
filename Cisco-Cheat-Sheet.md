@@ -15,9 +15,9 @@ network X.X.X.X
 end  
 copy run start  
   
-# Subnet Interface
-enable
-conf t
+## Subnet Interface
+enable  
+conf t  
 hostname XXXXXXX  
 interface XXXXXXX  
 no shutdown  
