@@ -1,27 +1,33 @@
-# Router IP
+# Router
+## IP
 enable  
 configure terminal  
 hostname XXXXXXX  
-  
 interface XXXXXXX  
 ip address X.X.X.X 255.255.X.X  
 no shutdown  
 exit  
-  
 ip route 0.0.0.0 0.0.0.0 sX  
-
 router rip  
 version 2  
 default-information originate  
-  
 network X.X.X.X  
-  
-exit  
-  
 end  
 copy run start  
   
-# Switch IP
+# Subnet Interface
+enable
+conf t
+hostname XXXXXXX  
+interface XXXXXXX  
+no shutdown  
+interface XXXXXXX.XX  
+encapsulation dot1Q XX  
+end  
+copy run start  
+  
+# Switch
+## IP
 enable  
 configure terminal  
 hostname XXXXXXX  
@@ -29,12 +35,26 @@ ip default-gateway X.X.X.X
 interface vlan1  
 ip address X.X.X.X 255.255.X.X  
 no shutdown  
-exit  
-  
 end  
 copy run start  
   
-# Telnet
+## Vlan Subneting
+enable  
+conf t  
+hostname XXXXXXX  
+vlan XX  
+name XXXXXXX  
+interface XXXXXXX  
+switchport mode access  
+switchport access vlan XX  
+exit  
+interface XXXXXXX  
+switchport mode trunk  
+end  
+copy run start  
+  
+# General
+## Telnet
 enable  
 configure terminal  
 enable secret XXXXXXX  
@@ -44,11 +64,10 @@ login
 transport input telnet  
 exit  
 service password-encryption  
-  
 end  
 copy run start  
   
-# SSH
+## SSH
 enable  
 configure terminal  
 hostname XXXXXXX  
@@ -64,3 +83,4 @@ crypto key generate rsa
   
 end  
 copy run start  
+  
