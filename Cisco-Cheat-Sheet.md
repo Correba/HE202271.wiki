@@ -17,7 +17,7 @@ copy run start
   
 ## Subnet Interface
 enable  
-conf t  
+conf terminal  
 hostname XXXXXXX  
 interface XXXXXXX  
 no shutdown  
@@ -40,7 +40,7 @@ copy run start
   
 ## Vlan Subneting
 enable  
-conf t  
+conf terminal  
 hostname XXXXXXX  
 vlan XX  
 name XXXXXXX  
