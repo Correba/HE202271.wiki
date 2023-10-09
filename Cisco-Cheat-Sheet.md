@@ -47,6 +47,8 @@ name XXXXXXX
 interface XXXXXXX  
 switchport mode access  
 switchport access vlan XX  
+switchport port-security  
+switchport port-security mac-address sticky  
 exit  
 interface XXXXXXX  
 switchport mode trunk  
