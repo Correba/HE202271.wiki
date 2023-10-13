@@ -44,6 +44,7 @@ configure terminal
 hostname XXXXXXX  
 vlan XX  
 name XXXXXXX  
+ip routing (L3)  
 interface XXXXXXX  
 switchport mode access  
 switchport access vlan XX  
@@ -52,6 +53,7 @@ switchport port-security mac-address sticky
 exit  
 interface XXXXXXX  
 switchport mode trunk  
+switchport trunk encapsulation dot1Q (L3)  
 end  
 copy run start  
   
