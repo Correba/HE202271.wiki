@@ -14,7 +14,7 @@ Le projet doit permettre de gérer plusieurs sites différents. Il doit aussi pe
 Le seul utilisateur de ce projet est la cliente **GERALDINE DURANT**. Elle possède déjà des connaissances dans plusieurs langage de programmation. L’utilisateur est capable de prendre en charge la maintenance et le possible débuggage après la fin du développement du projet.
 
 
-# Spécifications fonctionnelles
+# Fonctionnalité
 * **Tableau de bord**  
 L’utilisateur peut voire la liste des sites dont elle est responsable ainsi que l’état actuelle dans lequel il se trouve. Un message d’alerte s’affichera quand un des sites requiert une intervention de l’utilisateur. Cette fonctionnalité est importante pour ce projet.  
 
