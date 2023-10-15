@@ -48,7 +48,7 @@ Afin d'assurer un fonctionnement optimal du projet même après son déploiement
 1.  **Modèle de développement**  
 Le projet sera développé en suivant la méthodologie SCRUM de l'approche Agile. Au cours de la première semaine du projet, une version minimale viable (MVP) sera élaborée. Cette étape a pour objectif de démontrer le fonctionnement du tableau de bord ainsi que de la ligne de commande. 
   
-2.  **Plan du projet**
+2.  **Plan du projet**  
 Le projet sera découpé en trois phases distinctes pour assurer un processus de développement structuré et méthodique :
 
 > **Phase I (Semaines 1-3) : Analyse des besoins et Conception**  
