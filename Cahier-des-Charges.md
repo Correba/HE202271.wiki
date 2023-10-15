@@ -25,13 +25,14 @@ L’utilisateur peut ajouter de nouveaux sites à gérer, spécifier le type de 
 L’utilisateur pourra vérifier l’état de chaque site grâce à divers indicateurs que l’utilisateur aura choisi pour le site. Dans le cas ou un problème apparaitrait, le programme indiquera les possibles raison de ce problème et affichera les messages d’erreur basé sur les indicateurs choisi ainsi que le choix d’afficher tous les indicateurs. Cette fonctionnalité est indispensable pour le bon fonctionnement des sites sous la responsabilité de l’utilisateur.  
 
 * **Notifications automatiques**  
-
+L’utilisateur recevra des notifications automatiques immédiate lors d’un état ou un site ne fonctionne plus. Dans le cas ou un site continue à fonctionner mais beaucoup plus lentement, la notification de fera pendant des heures défini par l’utilisateur comme heures de travail. C’est notification arriveront sur le poste de travail de l’utilisateur et un par e-mail si l’utilisateur le défini. Cette fonctionnalité est très utile au bon fonctionnement des sites mais n’est pas une priorité.  
 
 * **Accès aux sites via terminal**  
-
+L’utilisateur pourra accéder aux différents sites depuis la ligne de commande et ainsi vérifier différente configuration des sites.  Ceci permettra aussi à l’utilisateur d’effectué différent correctif pour ramener le site a un état fonctionnel. Comme dernière utilité de cette fonctionnalité, l’utilisateur pourra accéder à toutes les informations du site directement sans devoir passé par l’indicateur de performance. Cette fonctionnalité est extrêmement importante pour ce projet.  
 
 # Exigences non-fonctionnelles
 * Interface utilisateur intuitives et ergonomique
+* Compatibilité avec les différents types de site
 
 
 # Contraintes
