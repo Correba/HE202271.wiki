@@ -16,13 +16,13 @@ Le seul utilisateur de ce projet est la cliente **GERALDINE DURANT**. Elle poss�
 
 # Spécifications fonctionnelles
 * **Tableau de bord**  
-
+L’utilisateur peut voire la liste des sites dont elle est responsable ainsi que l’état actuelle dans lequel il se trouve. Un message d’alerte s’affichera quand un des sites requiert une intervention de l’utilisateur. Cette fonctionnalité est importante pour ce projet.  
 
 * **Ajout de sites**  
-
+L’utilisateur peut ajouter de nouveaux sites à gérer, spécifier le type de site, le type de test à réaliser dessus et quel type de donnée est important de conserver. Cette fonctionnalité est cruciale pour la bonne réalisation de ce projet.  
 
 * **Indicateur de performance**  
-
+L’utilisateur pourra vérifier l’état de chaque site grâce à divers indicateurs que l’utilisateur aura choisi pour le site. Dans le cas ou un problème apparaitrait, le programme indiquera les possibles raison de ce problème et affichera les messages d’erreur basé sur les indicateurs choisi ainsi que le choix d’afficher tous les indicateurs. Cette fonctionnalité est indispensable pour le bon fonctionnement des sites sous la responsabilité de l’utilisateur.  
 
 * **Notifications automatiques**  
 
