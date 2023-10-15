@@ -33,20 +33,23 @@ L’utilisateur pourra accéder aux différents sites depuis la ligne de command
 # Exigences non-fonctionnelles
 * Interface utilisateur intuitives et ergonomique
 * Compatibilité avec les différents types de site
+* Configurabilité de la ligne de commande (police, taille du texte, couleur du fond, etc...)
 
 
 # Contraintes
-Le projet devra être développer en python pour permettre à la cliente de prendre en charge la maintenance de l’outil après son développement.
+Pour assurer un bon fonctionne du projet même après son déploiement le projet se doit d'être coder en langage Python pour permettre a la cliente de pouvoir assurer la maintenance. Le projet doit aussi disposer d'une ligne de commande pour d'éventuelle débuggage effectué par la cliente.
 
 
 # Gestion du projet
 1.  **Modèle de développement**  
-Approche Agile avec itération toutes les semaines
+Le projet sera développer en suivant la méthode SCRUM de l'approche Agile. Une MVP sera développer durant la première semaine du projet qui aura comme objectif de montrer le fonctionnement du tableau de bord et de la ligne de commande. 
   
 2.  **Plan du projet**
 > * **Phase I (Semaine 1-3) :** Analyse des besoins et conception  
 > * **Phase II (Semaine 4-8) :** Développement et test des itérations
-> * **Phase III (Semaine 9-10) :** Déploiement et évaluation final du projet
+> * **Phase III (Semaine 9-10) :** Déploiement et évaluation final du projet  
+  
+Chaque semaine nous proposons un résumé des activité réalisé et de leur viabilité dans le cadre du projet. 
 
 3. **MVP**  
-Pour la première itération, développement d'une fonctionnalité basique de suivi d'états de sites ou chaque site possède un statu. Ce statu s'actualise en temps réel sur base des informations envoyé par les sites.
+Pour la première itération, développement d'une fonctionnalité basique de suivi d'états de sites ou chaque site possède un statu. Ce statu très basique (ok ou en panne) s'actualise en temps réel sur base des informations envoyé par les sites.
