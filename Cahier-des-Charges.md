@@ -5,10 +5,10 @@ En plus du développement, elle est également spécialisée dans la mise en pro
 
 
 # Présentation du projet
-* **Contexte**  
+### **Contexte**  
 La cliente a exprimé le besoin de développer un outil permettant d'optimiser le temps nécessaire à la supervision efficace de chacun des sites dont elle est responsable. La diversité des hébergeurs sur lesquels sont situés ces sites constitue un obstacle majeur, l'empêchant de développer d'autres projets pour d'autres clients potentiels. Étant donné ses contraintes de temps, elle a confié la tâche de développer cet outil au prestataire **MATEO VERBIEST** en son nom.
 
-* **Objectifs**  
+### **Objectifs**  
 Le projet doit avoir la capacité de gérer plusieurs sites distincts. Il devrait offrir une fonctionnalité permettant de visualiser les différents états dans lesquels se trouvent ces sites. En cas de dysfonctionnement de l'un de ces sites, le système doit afficher les raisons possibles du problème. Cette fonctionnalité est cruciale car elle permettra à la cliente de consacrer son temps à développer davantage de projets pour sa clientèle, tout en assurant une surveillance efficace de ses sites existants.
 
 
