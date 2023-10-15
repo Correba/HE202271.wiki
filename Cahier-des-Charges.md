@@ -3,10 +3,10 @@ La cliente **GERALDINE DURANT** est développeuse web full stack depuis plus de 
 
 
 # Présentation du projet
-* **Contexte**
-La cliente a besoin de développer un outil pour pouvoir optimiser le temps nécessaire à la bonne supervision de chacun des sites dont elle est la responsable.  Le faites que chaque site se trouve sur un hébergeur différent l’empêche de développer plus de projets pour d’autres clients potentiels. N’ayant pas le temps de développer ce programme elle au prestataire MATEO VERBIEST de développer cet outil a sa place.
+* **Contexte**  
+La cliente a besoin de développer un outil pour pouvoir optimiser le temps nécessaire à la bonne supervision de chacun des sites dont elle est la responsable.  Le faites que chaque site se trouve sur un hébergeur différent l’empêche de développer plus de projets pour d’autres clients potentiels. N’ayant pas le temps de développer ce programme elle au prestataire **MATEO VERBIEST** de développer cet outil a sa place.
 
-* **Objectifs**
+* **Objectifs**  
 Le projet doit permettre de gérer plusieurs sites différents. Il doit aussi permettre de voire les différents états dans lequel se trouve ces sites et dans l’éventualité qu’un de ces sites ne fonctionne pas il doit afficher des possibles raisons de ce problème. Cela permettra à la cliente de libérer son temps pour lui permettre de développer plus de projet pour ça clientèle. 
 
 
@@ -15,12 +15,23 @@ Le seul utilisateur de ce projet est la cliente **GERALDINE DURANT**. Elle poss�
 
 
 # Spécifications fonctionnelles
-* **Gérer plusieurs sites**
+* **Tableau de bord**  
 
-* **Gérer les problèmes**
+
+* **Ajout de sites**  
+
+
+* **Indicateur de performance**  
+
+
+* **Notifications automatiques**  
+
+
+* **Accès aux sites via terminal**  
 
 
 # Exigences non-fonctionnelles
+* Interface utilisateur intuitives et ergonomique
 
 
 # Contraintes
@@ -28,5 +39,13 @@ Le projet devra être développer en python pour permettre à la cliente de pren
 
 
 # Gestion du projet
+1.  **Modèle de développement**  
+Approche Agile avec itération toutes les semaines
+  
+2.  **Plan du projet**
+> * **Phase I (Semaine 1-3) :** Analyse des besoins et conception  
+> * **Phase II (Semaine 4-8) :** Développement et test des itérations
+> * **Phase III (Semaine 9-10) :** Déploiement et évaluation final du projet
 
-
+3. **MVP**  
+Pour la première itération, développement d'une fonctionnalité basique de suivi d'états de sites ou chaque site possède un statu. Ce statu s'actualise en temps réel sur base des informations envoyé par les sites.
