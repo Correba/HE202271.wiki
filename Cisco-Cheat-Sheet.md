@@ -45,6 +45,8 @@ hostname XXXXXXX
 vlan XX  
 name XXXXXXX  
 ip routing (L3)  
+interface vlan XX (L3)  
+ip address X.X.X.X X.X.X.X (L3)  
 interface XXXXXXX  
 switchport mode access  
 switchport access vlan XX  
