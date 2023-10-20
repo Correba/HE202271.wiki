@@ -83,7 +83,7 @@ copy run start
 enable  
 configure terminal  
 hostname XXXXXXX  
-usename XXXXXXX secret XXXXXXX  
+username XXXXXXX secret XXXXXXX  
 ip domain-name XXX.XXX  
 line vty 0 X  
 password XXXXXXX  
