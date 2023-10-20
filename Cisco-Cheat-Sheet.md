@@ -12,6 +12,7 @@ router rip
 version 2  
 default-information originate  
 network X.X.X.X  
+passive-interface vlan XX  
 end  
 copy run start  
   
@@ -56,6 +57,11 @@ exit
 interface XXXXXXX  
 switchport mode trunk  
 switchport trunk encapsulation dot1Q (L3)  
+router rip  
+version 2  
+default-information originate  
+network X.X.X.X  
+passive-interface vlan XX  
 end  
 copy run start  
   
@@ -87,6 +93,7 @@ exit
 crypto key generate rsa  
 1024  
   
+ip shh version 2  
 end  
 copy run start  
   
