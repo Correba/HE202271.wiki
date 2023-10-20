@@ -57,6 +57,7 @@ exit
 interface XXXXXXX  
 switchport mode trunk  
 switchport trunk encapsulation dot1Q (L3)  
+ip route 0.0.0.0 0.0.0.0 sX  
 router rip  
 version 2  
 default-information originate  
@@ -94,6 +95,7 @@ crypto key generate rsa
 1024  
   
 ip shh version 2  
+service password-encryption  
 end  
 copy run start  
   
