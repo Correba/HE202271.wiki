@@ -56,7 +56,7 @@ switchport port-security mac-address sticky
 exit  
 interface XXXXXXX  
 switchport mode trunk  
-_switchport trunk encapsulation dot1Q_ (L3)  
+"_switchport trunk encapsulation dot1Q_" (L3)  
 ip route 0.0.0.0 0.0.0.0 sX  
 router rip  
 version 2  
