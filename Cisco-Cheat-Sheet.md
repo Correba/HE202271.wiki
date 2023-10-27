@@ -37,8 +37,8 @@ interface GigabitEthernet0/1
 ip address X.X.X.X X.X.X.X  
 ip nat outside  
 exit  
-ip nat inside source static tcp X.X.X.X [port] X.X.X.X [port] (static)
-ip nat inside source list 1 interface GigabitEthernetX/X overload  (dynamic)
+ip nat inside source static tcp X.X.X.X [port] X.X.X.X [port] (static)  
+ip nat inside source list 1 interface GigabitEthernetX/X overload  (dynamic)  
 access-list 1 permit X.X.X.X 0.0.0.255 (dynamic)  
 end  
 copy run start  
