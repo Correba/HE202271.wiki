@@ -73,8 +73,8 @@ switchport port-security
 switchport port-security mac-address sticky  
 exit  
 interface XXXXXXX  
+switchport trunk encapsulation dot1Q (L3)  
 switchport mode trunk  
-"_switchport trunk encapsulation dot1Q_" (L3)  
 ip route 0.0.0.0 0.0.0.0 sX  
 router rip  
 version 2  
@@ -116,4 +116,12 @@ ip shh version 2
 service password-encryption  
 end  
 copy run start  
+  
+# DHCP
+ip dhcp excluded-address X.X.X.X  
+ip dhcp pool XXXX  
+network X.X.X.X X.X.X.X  
+default-router X.X.X.X  
+dns-server X.X.X.X  
+domain-name XXXX.XXXX  
   
