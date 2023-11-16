@@ -124,4 +124,13 @@ network X.X.X.X X.X.X.X
 default-router X.X.X.X  
 dns-server X.X.X.X  
 domain-name XXXX.XXXX  
-  
+
+# VTP
+vtp domain "XXXXXX"  
+vtp version 2  
+vlan XX
+name XXXX
+vtp mode XXXX
+* client : Copie les info vlan du serveur
+* serveur : Envoie ces info vlan au client
+* transparent : Laisse passer les requête vtp (ne participe pas interaction VTP)
