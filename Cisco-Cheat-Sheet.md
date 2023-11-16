@@ -128,6 +128,7 @@ domain-name XXXX.XXXX
 # VTP
 vtp domain "XXXXXX"  
 vtp version 2  
+vtp password XXXXXX  
 vlan XX  
 name XXXX  
 vtp mode XXXX :  
