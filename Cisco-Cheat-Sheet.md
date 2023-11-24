@@ -38,31 +38,6 @@ access-list 1 permit X.X.X.X 0.0.0.255 (dynamic)
 end  
 copy run start  
 
-## RIP
-enable  
-configure terminal  
-hostname XXXXXXX  
-ip route 0.0.0.0 0.0.0.0 sX  
-router rip  
-version 2  
-default-information originate  
-network X.X.X.X  
-passive-interface vlan XX  
-end  
-copy run start  
-  
-## OSPF
-enable  
-configure terminal  
-hostname XXXXXXX  
-ip route 0.0.0.0 0.0.0.0 sX  
-router ospf X  
-default-information originate  
-network X.X.X.X X.X.X.X area X  
-passive-interface vlan XX  
-end  
-copy run start  
-  
 # Switch
 ## IP
 enable  
@@ -127,6 +102,31 @@ crypto key generate rsa
   
 ip shh version 2  
 service password-encryption  
+end  
+copy run start  
+  
+# RIP
+enable  
+configure terminal  
+hostname XXXXXXX  
+ip route 0.0.0.0 0.0.0.0 sX  
+router rip  
+version 2  
+default-information originate  
+network X.X.X.X  
+passive-interface vlan XX  
+end  
+copy run start  
+  
+# OSPF
+enable  
+configure terminal  
+hostname XXXXXXX  
+ip route 0.0.0.0 0.0.0.0 sX  
+router ospf X  
+default-information originate  
+network X.X.X.X X.X.X.X area X  
+passive-interface vlan XX  
 end  
 copy run start  
   
