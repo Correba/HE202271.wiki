@@ -94,11 +94,6 @@ interface XXXXXXX
 switchport trunk encapsulation dot1Q (L3)  
 switchport mode trunk  
 ip route 0.0.0.0 0.0.0.0 sX  
-router rip  
-version 2  
-default-information originate  
-network X.X.X.X  
-passive-interface vlan XX  
 end  
 copy run start  
   
