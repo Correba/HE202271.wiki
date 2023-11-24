@@ -56,9 +56,6 @@ configure terminal
 hostname XXXXXXX  
 vlan XX  
 name XXXXXXX  
-ip routing (L3)  
-interface vlan XX (L3)  
-ip address X.X.X.X X.X.X.X (L3)  
 interface XXXXXXX  
 switchport mode access  
 switchport access vlan XX  
@@ -66,9 +63,21 @@ switchport port-security
 switchport port-security mac-address sticky  
 exit  
 interface XXXXXXX  
-switchport trunk encapsulation dot1Q (L3)  
 switchport mode trunk  
-ip route 0.0.0.0 0.0.0.0 sX (L3)  
+switchport trunk native vlan XX  
+end  
+copy run start  
+  
+## L3
+enable  
+configure terminal  
+hostname XXXXXXX  
+ip routing  
+interface vlan XX  
+ip address X.X.X.X X.X.X.X  
+interface XXXXXXX  
+switchport trunk encapsulation dot1Q  
+ip route 0.0.0.0 0.0.0.0 sX  
 end  
 copy run start  
   
@@ -94,7 +103,7 @@ username XXXXXXX secret XXXXXXX
 ip domain-name XXX.XXX  
 line vty 0 X  
 password XXXXXXX  
-login (local)  
+login [local]  
 transport input ssh  
 exit  
 crypto key generate rsa  
