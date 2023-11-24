@@ -27,7 +27,7 @@ encapsulation dot1Q XX
 end  
 copy run start  
   
-##NAT
+## NAT
 enable  
 conf t  
 interface GigabitEthernet0/0  
