@@ -68,7 +68,7 @@ exit
 interface XXXXXXX  
 switchport trunk encapsulation dot1Q (L3)  
 switchport mode trunk  
-ip route 0.0.0.0 0.0.0.0 sX  
+ip route 0.0.0.0 0.0.0.0 sX (L3)  
 end  
 copy run start  
   
