@@ -6,13 +6,6 @@ hostname XXXXXXX
 interface XXXXXXX  
 ip address X.X.X.X 255.255.X.X  
 no shutdown  
-exit  
-ip route 0.0.0.0 0.0.0.0 sX  
-router rip  
-version 2  
-default-information originate  
-network X.X.X.X  
-passive-interface vlan XX  
 end  
 copy run start  
   
@@ -39,7 +32,7 @@ ip nat outside
 exit  
 ip nat inside source static tcp X.X.X.X [port] X.X.X.X [port] (static)  
 ip nat inside source list 1 interface **OUT_INTERFACE** overload (dynamic)  
-ip nat pool XXXX 201.10.10.1 201.10.10.4 netmask 255.255.255.0 (dynamic)  
+ip nat pool XXXX **FIRST_ADDRESS** **LAT_ADDRESS** netmask 255.255.255.0 (dynamic)  
 ip nat inside source list 1 pool XXXX overload (dynamic)  
 access-list 1 permit X.X.X.X 0.0.0.255 (dynamic)  
 end  
@@ -49,6 +42,7 @@ copy run start
 enable  
 configure terminal  
 hostname XXXXXXX  
+ip route 0.0.0.0 0.0.0.0 sX  
 router rip  
 version 2  
 default-information originate  
@@ -61,6 +55,7 @@ copy run start
 enable  
 configure terminal  
 hostname XXXXXXX  
+ip route 0.0.0.0 0.0.0.0 sX  
 router ospf X  
 default-information originate  
 network X.X.X.X X.X.X.X area X  
