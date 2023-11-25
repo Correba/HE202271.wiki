@@ -2,9 +2,9 @@
 ## IP
 enable  
 configure terminal  
-hostname XXXXXXX  
-interface XXXXXXX  
-ip address X.X.X.X 255.255.X.X  
+hostname ABCDEFG  
+interface **INTERFACE**  
+ip address X.X.X.X X.X.X.X  
 no shutdown  
 end  
 copy run start  
@@ -12,10 +12,10 @@ copy run start
 ## Subnet Interface
 enable  
 configure terminal  
-hostname XXXXXXX  
-interface XXXXXXX  
+hostname ABCDEFG  
+interface **INTERFACE**  
 no shutdown  
-interface XXXXXXX.XX  
+interface **INTERFACE**.XX  
 ip address X.X.X.X X.X.X.X  
 encapsulation dot1Q XX  
 end  
@@ -23,18 +23,19 @@ copy run start
   
 ## NAT
 enable  
-conf t  
-interface GigabitEthernet0/0  
+configure terminal  
+hostname ABCDEFG  
+interface **INTERFACE**  
 ip address X.X.X.X X.X.X.X  
 ip nat inside  
-interface GigabitEthernet0/1  
+interface **INTERFACE**  
 ip address X.X.X.X X.X.X.X  
 ip nat outside  
 exit  
 ip nat inside source static tcp X.X.X.X [port] X.X.X.X [port] (static)  
 ip nat inside source list 1 interface **OUT_INTERFACE** overload (dynamic)  
 ip nat pool XXXX **FIRST_ADDRESS** **LAST_ADDRESS** netmask X.X.X.X (dynamic)  
-ip nat inside source list 1 pool XXXX overload (dynamic)  
+ip nat inside source list 1 pool ABCDEFG overload (dynamic)  
 access-list 1 permit X.X.X.X X.X.X.255 (dynamic)  
 end  
 copy run start  
@@ -43,7 +44,7 @@ copy run start
 ## IP
 enable  
 configure terminal  
-hostname XXXXXXX  
+hostname ABCDEFG  
 ip default-gateway X.X.X.X  
 interface vlan1  
 ip address X.X.X.X X.X.X.X  
@@ -54,16 +55,16 @@ copy run start
 ## Vlan Subneting
 enable  
 configure terminal  
-hostname XXXXXXX  
+hostname ABCDEFG  
 vlan XX  
-name XXXXXXX  
+name ABCDEFG  
 interface XXXXXXX  
 switchport mode access  
 switchport access vlan XX  
 switchport port-security  
 switchport port-security mac-address sticky  
 exit  
-interface XXXXXXX  
+interface **INTERFACE**  
 switchport mode trunk  
 switchport trunk native vlan XX  
 end  
@@ -72,11 +73,11 @@ copy run start
 ## L3
 enable  
 configure terminal  
-hostname XXXXXXX  
+hostname ABCDEFG  
 ip routing  
 interface vlan XX  
 ip address X.X.X.X X.X.X.X  
-interface XXXXXXX  
+interface **INTERFACE**  
 switchport trunk encapsulation dot1Q  
 ip route 0.0.0.0 0.0.0.0 sX  
 end  
@@ -86,9 +87,10 @@ copy run start
 ## Telnet
 enable  
 configure terminal  
-enable secret XXXXXXX  
+hostname ABCDEFG  
+enable secret ABCDEFG  
 line vty 0 X  
-password XXXXXXX  
+password ABCDEFG  
 login  
 transport input telnet  
 exit  
@@ -99,11 +101,11 @@ copy run start
 ## SSH
 enable  
 configure terminal  
-hostname XXXXXXX  
+hostname ABCDEFG  
 username XXXXXXX secret XXXXXXX  
 ip domain-name XXX.XXX  
 line vty 0 X  
-password XXXXXXX  
+password ABCDEFG  
 login [local]  
 transport input ssh  
 exit  
@@ -118,42 +120,42 @@ copy run start
 # RIP
 enable  
 configure terminal  
-hostname XXXXXXX  
+hostname ABCDEFG  
 ip route 0.0.0.0 0.0.0.0 sX  
 router rip  
 version 2  
 default-information originate  
 network X.X.X.X  
-passive-interface vlan XX  
+passive-interface **INTERFACE**  
 end  
 copy run start  
   
 # OSPF
 enable  
 configure terminal  
-hostname XXXXXXX  
+hostname ABCDEFG  
 ip route 0.0.0.0 0.0.0.0 sX  
 router ospf X  
 default-information originate  
 network X.X.X.X X.X.X.255 area X  
-passive-interface vlan XX  
+passive-interface **INTERFACE**  
 end  
 copy run start  
   
 # DHCP
 ip dhcp excluded-address X.X.X.X  
-ip dhcp pool XXXX  
+ip dhcp pool ABCDEFG  
 network X.X.X.X X.X.X.X  
 default-router X.X.X.X  
 dns-server X.X.X.X  
-domain-name XXXX.XXXX  
+domain-name ABCD.EFG  
 
 # VTP
-vtp domain "XXXXXX"  
+vtp domain "ABCDEFG"  
 vtp version 2  
-vtp password XXXXXX  
+vtp password ABCDEFG  
 vlan XX  
-name XXXX  
+name ABCDEFG  
 vtp mode XXXX :  
 * client : Copie les info vlan du serveur
 * server : Envoie ces info vlan au client
