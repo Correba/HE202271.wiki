@@ -110,7 +110,7 @@ exit
 crypto key generate rsa  
 1024  
   
-ip shh version 2  
+ip ssh version 2  
 service password-encryption  
 end  
 copy run start  
