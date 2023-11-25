@@ -156,5 +156,5 @@ vlan XX
 name XXXX  
 vtp mode XXXX :  
 * client : Copie les info vlan du serveur
-* serveur : Envoie ces info vlan au client
+* server : Envoie ces info vlan au client
 * transparent : Laisse passer les requête vtp (ne participe pas interaction VTP)
