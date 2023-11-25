@@ -58,7 +58,7 @@ configure terminal
 hostname ABCDEFG  
 vlan XX  
 name ABCDEFG  
-interface XXXXXXX  
+interface **INTERFACE**  
 switchport mode access  
 switchport access vlan XX  
 switchport port-security  
