@@ -33,9 +33,9 @@ ip nat outside
 exit  
 ip nat inside source static tcp X.X.X.X [port] X.X.X.X [port] (static)  
 ip nat inside source list 1 interface **OUT_INTERFACE** overload (dynamic)  
-ip nat pool XXXX **FIRST_ADDRESS** **LAT_ADDRESS** netmask 255.255.255.0 (dynamic)  
+ip nat pool XXXX **FIRST_ADDRESS** **LAST_ADDRESS** netmask X.X.X.X (dynamic)  
 ip nat inside source list 1 pool XXXX overload (dynamic)  
-access-list 1 permit X.X.X.X 0.0.0.255 (dynamic)  
+access-list 1 permit X.X.X.X X.X.X.255 (dynamic)  
 end  
 copy run start  
 
@@ -46,7 +46,7 @@ configure terminal
 hostname XXXXXXX  
 ip default-gateway X.X.X.X  
 interface vlan1  
-ip address X.X.X.X 255.255.X.X  
+ip address X.X.X.X X.X.X.X  
 no shutdown  
 end  
 copy run start  
@@ -135,7 +135,7 @@ hostname XXXXXXX
 ip route 0.0.0.0 0.0.0.0 sX  
 router ospf X  
 default-information originate  
-network X.X.X.X X.X.X.X area X  
+network X.X.X.X X.X.X.255 area X  
 passive-interface vlan XX  
 end  
 copy run start  
