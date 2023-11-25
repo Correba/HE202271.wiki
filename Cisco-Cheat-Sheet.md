@@ -46,7 +46,7 @@ enable
 configure terminal  
 hostname ABCDEFG  
 ip default-gateway X.X.X.X  
-interface vlan1  
+interface vlan 1  
 ip address X.X.X.X X.X.X.X  
 no shutdown  
 end  
