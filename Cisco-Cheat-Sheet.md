@@ -16,6 +16,7 @@ hostname XXXXXXX
 interface XXXXXXX  
 no shutdown  
 interface XXXXXXX.XX  
+ip address X.X.X.X X.X.X.X
 encapsulation dot1Q XX  
 end  
 copy run start  
