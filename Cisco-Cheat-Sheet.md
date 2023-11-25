@@ -102,8 +102,8 @@ copy run start
 enable  
 configure terminal  
 hostname ABCDEFG  
-username XXXXXXX secret XXXXXXX  
-ip domain-name XXX.XXX  
+username ABCDEFG secret ABCDEFG  
+ip domain-name ABCD.EFG
 line vty 0 X  
 password ABCDEFG  
 login [local]  
