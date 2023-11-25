@@ -103,7 +103,7 @@ enable
 configure terminal  
 hostname ABCDEFG  
 username ABCDEFG secret ABCDEFG  
-ip domain-name ABCD.EFG
+ip domain-name ABCD.EFG  
 line vty 0 X  
 password ABCDEFG  
 login [local]  
