@@ -116,7 +116,7 @@ hostname ABCDEFG
 ip routing  
 interface **INTERFACE**  
 no switchport  
-ip address X.X.X.X X.X.X.X
+ip address X.X.X.X X.X.X.X  
 interface vlan XX  
 ip address X.X.X.X X.X.X.X  
 interface **INTERFACE**  
