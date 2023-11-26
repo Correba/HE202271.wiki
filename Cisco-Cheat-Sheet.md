@@ -126,7 +126,7 @@ copy run start
 enable  
 configure terminal  
 hostname ABCDEFG  
-vtp domain "ABCDEFG"  
+vtp domain ABCDEFG  
 vtp version 2  
 vtp password ABCDEFG  
 vlan XX  
