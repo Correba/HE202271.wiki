@@ -45,7 +45,7 @@ copy run start
 enable  
 configure terminal  
 hostname ABCDEFG  
-ip route 0.0.0.0 0.0.0.0 sX  
+ip route X.X.X.X X.X.X.X **INTERFACE**  
 router rip  
 version 2  
 default-information originate  
@@ -58,7 +58,7 @@ copy run start
 enable  
 configure terminal  
 hostname ABCDEFG  
-ip route 0.0.0.0 0.0.0.0 sX  
+ip route X.X.X.X X.X.X.X **INTERFACE**  
 router ospf X  
 default-information originate  
 network X.X.X.X X.X.X.255 area X  
@@ -123,7 +123,7 @@ interface **INTERFACE**
 switchport mode trunk  
 switchport trunk encapsulation dot1Q  
 switchport trunk native vlan XX  
-ip route 0.0.0.0 0.0.0.0 sX  
+ip route X.X.X.X X.X.X.X **INTERFACE**  
 end  
 copy run start  
   
