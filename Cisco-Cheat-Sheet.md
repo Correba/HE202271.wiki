@@ -109,6 +109,7 @@ vtp mode XXXX :
 * client : Copie les info vlan du serveur
 * server : Envoie ces info vlan au client
 * transparent : Laisse passer les requête vtp (ne participe pas interaction VTP)  
+  
 end  
 copy run start  
   
