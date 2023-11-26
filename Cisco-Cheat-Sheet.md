@@ -40,6 +40,14 @@ access-list 1 permit X.X.X.X X.X.X.255 (dynamic)
 end  
 copy run start  
 
+## DHCP
+ip dhcp excluded-address X.X.X.X  
+ip dhcp pool ABCDEFG  
+network X.X.X.X X.X.X.X  
+default-router X.X.X.X  
+dns-server X.X.X.X  
+domain-name ABCD.EFG  
+  
 # Switch
 ## IP
 enable  
@@ -82,6 +90,17 @@ switchport trunk encapsulation dot1Q
 ip route 0.0.0.0 0.0.0.0 sX  
 end  
 copy run start  
+  
+## VTP
+vtp domain "ABCDEFG"  
+vtp version 2  
+vtp password ABCDEFG  
+vlan XX  
+name ABCDEFG  
+vtp mode XXXX :  
+* client : Copie les info vlan du serveur
+* server : Envoie ces info vlan au client
+* transparent : Laisse passer les requête vtp (ne participe pas interaction VTP)  
   
 # General
 ## Telnet
@@ -142,21 +161,3 @@ passive-interface **INTERFACE**
 end  
 copy run start  
   
-# DHCP
-ip dhcp excluded-address X.X.X.X  
-ip dhcp pool ABCDEFG  
-network X.X.X.X X.X.X.X  
-default-router X.X.X.X  
-dns-server X.X.X.X  
-domain-name ABCD.EFG  
-
-# VTP
-vtp domain "ABCDEFG"  
-vtp version 2  
-vtp password ABCDEFG  
-vlan XX  
-name ABCDEFG  
-vtp mode XXXX :  
-* client : Copie les info vlan du serveur
-* server : Envoie ces info vlan au client
-* transparent : Laisse passer les requête vtp (ne participe pas interaction VTP)
