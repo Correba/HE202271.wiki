@@ -16,8 +16,8 @@ hostname ABCDEFG
 interface **INTERFACE**  
 no shutdown  
 interface **INTERFACE**.XX  
-ip address X.X.X.X X.X.X.X  
 encapsulation dot1Q XX  
+ip address X.X.X.X X.X.X.X  
 end  
 copy run start  
   
