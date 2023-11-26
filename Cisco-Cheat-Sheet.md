@@ -41,12 +41,17 @@ end
 copy run start  
 
 ## DHCP
+enable  
+configure terminal  
+hostname ABCDEFG  
 ip dhcp excluded-address X.X.X.X  
 ip dhcp pool ABCDEFG  
 network X.X.X.X X.X.X.X  
 default-router X.X.X.X  
 dns-server X.X.X.X  
 domain-name ABCD.EFG  
+end  
+copy run start  
   
 # Switch
 ## IP
@@ -92,6 +97,9 @@ end
 copy run start  
   
 ## VTP
+enable  
+configure terminal  
+hostname ABCDEFG  
 vtp domain "ABCDEFG"  
 vtp version 2  
 vtp password ABCDEFG  
@@ -101,6 +109,8 @@ vtp mode XXXX :
 * client : Copie les info vlan du serveur
 * server : Envoie ces info vlan au client
 * transparent : Laisse passer les requête vtp (ne participe pas interaction VTP)  
+end  
+copy run start  
   
 # General
 ## Telnet
