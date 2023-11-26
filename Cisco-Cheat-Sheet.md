@@ -40,6 +40,32 @@ access-list 1 permit X.X.X.X X.X.X.255 (dynamic)
 end  
 copy run start  
 
+## Routing
+### RIP
+enable  
+configure terminal  
+hostname ABCDEFG  
+ip route 0.0.0.0 0.0.0.0 sX  
+router rip  
+version 2  
+default-information originate  
+network X.X.X.X  
+passive-interface **INTERFACE**  
+end  
+copy run start  
+  
+### OSPF
+enable  
+configure terminal  
+hostname ABCDEFG  
+ip route 0.0.0.0 0.0.0.0 sX  
+router ospf X  
+default-information originate  
+network X.X.X.X X.X.X.255 area X  
+passive-interface **INTERFACE**  
+end  
+copy run start  
+  
 ## DHCP
 enable  
 configure terminal  
@@ -144,31 +170,6 @@ crypto key generate rsa
   
 ip ssh version 2  
 service password-encryption  
-end  
-copy run start  
-  
-# RIP
-enable  
-configure terminal  
-hostname ABCDEFG  
-ip route 0.0.0.0 0.0.0.0 sX  
-router rip  
-version 2  
-default-information originate  
-network X.X.X.X  
-passive-interface **INTERFACE**  
-end  
-copy run start  
-  
-# OSPF
-enable  
-configure terminal  
-hostname ABCDEFG  
-ip route 0.0.0.0 0.0.0.0 sX  
-router ospf X  
-default-information originate  
-network X.X.X.X X.X.X.255 area X  
-passive-interface **INTERFACE**  
 end  
 copy run start  
   
