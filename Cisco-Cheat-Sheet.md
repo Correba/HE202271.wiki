@@ -122,7 +122,7 @@ ip address X.X.X.X X.X.X.X
 interface **INTERFACE**  
 switchport mode trunk  
 switchport trunk encapsulation dot1Q  
-switchport trunk native vlan 99  
+switchport trunk native vlan XX  
 ip route 0.0.0.0 0.0.0.0 sX  
 end  
 copy run start  
