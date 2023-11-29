@@ -34,7 +34,7 @@ ip nat outside
 exit  
 ip nat inside source static tcp X.X.X.X [port] X.X.X.X [port] (static)  
 ip nat inside source list 1 interface **OUT_INTERFACE** overload (dynamic)  
-ip nat pool XXXX **FIRST_ADDRESS** **LAST_ADDRESS** netmask X.X.X.X (dynamic)  
+ip nat pool ABCDEFG **FIRST_ADDRESS** **LAST_ADDRESS** netmask X.X.X.X (dynamic)  
 ip nat inside source list 1 pool ABCDEFG overload (dynamic)  
 access-list 1 permit X.X.X.X X.X.X.255 (dynamic)  
 end  
