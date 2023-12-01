@@ -79,13 +79,31 @@ domain-name ABCD.EFG
 end  
 copy run start  
   
+##ACL
+enable
+configure terminal
+hostname ABCDEFG
+access-list XX {permit | deny} **IP_SOURCE** (non-named)  
+ip access-list {standard | extended} ABCDEFG (named)
+{permit | deny} [host (no mask for host)] **IP_SOURCE** (standard named)  
+{permit | deny} **PROTOCOL** [host (no mask for host)] **IP_DESTINATION** [host (no mask for host)] **IP_SOURCE** {eq | gt | ...} [port] (extended named)  
+interface **INTERFACE**  
+ip address X.X.X.X X.X.X.X  
+ip access-group XXXXX {in | out}  
+no shutdown  
+exit
+line vty 0 15
+ip access-class XXXXX {in | out}  
+end
+copy run start  
+  
 # Switch
 ## IP
 enable  
 configure terminal  
 hostname ABCDEFG  
 ip default-gateway X.X.X.X  
-interface vlan 1  
+interface vlan X  
 ip address X.X.X.X X.X.X.X  
 no shutdown  
 end  
