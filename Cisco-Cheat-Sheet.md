@@ -79,7 +79,7 @@ domain-name ABCD.EFG
 end  
 copy run start  
   
-##ACL
+## ACL
 enable
 configure terminal
 hostname ABCDEFG
@@ -154,7 +154,7 @@ vtp version 2
 vtp password ABCDEFG  
 vlan XX  
 name ABCDEFG  
-vtp mode XXXX :  
+vtp mode {client | server | transparent} :  
 * client : Copie les info vlan du serveur
 * server : Envoie ces info vlan au client
 * transparent : Laisse passer les requête vtp (ne participe pas interaction VTP)  
