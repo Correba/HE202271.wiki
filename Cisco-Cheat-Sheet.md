@@ -84,7 +84,7 @@ enable
 configure terminal  
 hostname ABCDEFG  
 access-list XX {permit | deny} **IP_SOURCE** (non-named)  
-ip access-list {standard | extended} ABCDEFG (named)
+ip access-list {standard | extended} ABCDEFG (named)  
 {permit | deny} [host (no wildcard)] **IP_SOURCE** (standard named)  
 {permit | deny} **PROTOCOL** [host (no wildcard)] **IP_DESTINATION** [host (no mask for host)] **IP_SOURCE** {eq | gt | ...} [port] (extended named)  
 interface **INTERFACE**  
