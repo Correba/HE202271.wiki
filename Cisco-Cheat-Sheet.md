@@ -80,9 +80,9 @@ end
 copy run start  
   
 ## ACL
-enable
-configure terminal
-hostname ABCDEFG
+enable  
+configure terminal  
+hostname ABCDEFG  
 access-list XX {permit | deny} **IP_SOURCE** (non-named)  
 ip access-list {standard | extended} ABCDEFG (named)
 {permit | deny} [host (no mask for host)] **IP_SOURCE** (standard named)  
