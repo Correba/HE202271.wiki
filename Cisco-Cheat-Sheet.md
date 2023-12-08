@@ -3,6 +3,9 @@
 enable  
 configure terminal  
 hostname ABCDEFG  
+line console 0  
+password ABCDEFG  
+login [local]  
 interface **INTERFACE**  
 ip address X.X.X.X X.X.X.X  
 no shutdown  
@@ -60,6 +63,7 @@ configure terminal
 hostname ABCDEFG  
 ip route X.X.X.X X.X.X.X **INTERFACE**  
 router ospf X  
+auto-cost reference-bandwidth 1000  
 default-information originate  
 network X.X.X.X X.X.X.255 area X  
 passive-interface **INTERFACE**  
@@ -70,6 +74,8 @@ copy run start
 enable  
 configure terminal  
 hostname ABCDEFG  
+int **INTERFACE**  
+ip helper-address **IP_DHCP**  
 ip dhcp excluded-address X.X.X.X  
 ip dhcp pool ABCDEFG  
 network X.X.X.X X.X.X.X  
@@ -102,6 +108,9 @@ copy run start
 enable  
 configure terminal  
 hostname ABCDEFG  
+line console 0  
+password ABCDEFG  
+login [local]  
 ip default-gateway X.X.X.X  
 interface vlan X  
 ip address X.X.X.X X.X.X.X  
@@ -139,8 +148,8 @@ ip address X.X.X.X X.X.X.X
 interface vlan XX  
 ip address X.X.X.X X.X.X.X  
 interface **INTERFACE**  
-switchport mode trunk  
 switchport trunk encapsulation dot1Q  
+switchport mode trunk    
 switchport trunk native vlan XX  
 ip route X.X.X.X X.X.X.X **INTERFACE**  
 end  
