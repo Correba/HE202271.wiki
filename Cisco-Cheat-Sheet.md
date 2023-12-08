@@ -123,7 +123,8 @@ switchport port-security mac-address sticky
 exit  
 interface **INTERFACE**  
 switchport mode trunk  
-switchport trunk native vlan XX  
+switchport trunk native vlan XX 
+switchport trunk allowed vlan XX,YY,ZZ   
 end  
 copy run start  
   
