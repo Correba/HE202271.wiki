@@ -91,10 +91,10 @@ interface **INTERFACE**
 ip address X.X.X.X X.X.X.X  
 ip access-group XXXXX {in | out}  
 no shutdown  
-exit
-line vty 0 15
+exit  
+line vty 0 15  
 ip access-class XXXXX {in | out}  
-end
+end  
 copy run start  
   
 # Switch
