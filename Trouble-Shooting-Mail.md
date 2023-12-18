@@ -72,30 +72,37 @@ Le client-1 démarre une requête SMTP sur le port 25 et commence par envoyé un
   
 ![DOVECOT_error_client-1](https://github.com/Correba/HE202271/assets/132346999/787544dc-f807-478b-8c8b-0cca63a6ac18)
   
+Le client-1 démarre une requête IMAP pour récupéré les mail dans le INBOX de l'utilisateur choisi. Le serveur renvoie un message d'erreur interne et donc il faut regarder les messages logs du serveur pour confirmer la raison de ce problème.
+  
 * Requête IMAP client-2
   
 ![DOVECOT_error_client-2](https://github.com/Correba/HE202271/assets/132346999/0402b413-18b2-4c96-80b3-788e37cd6129)
   
+Le client-2 démarre une requête IMAP pour récupéré les mail dans le INBOX de l'utilisateur choisi. Le serveur renvoie un message d'erreur interne et donc il faut regarder les messages logs du serveur pour confirmer la raison de ce problème.
+  
 * netstat -nlptu
   
 ![DOVECOT_listen](https://github.com/Correba/HE202271/assets/132346999/d057360b-99d2-4296-9fdc-94aca51c20df)
+
+Le service DOVECOT a bien été démarré et écoute bien sur le port 110 et 143. 
   
 * log DOVECOT
   
 ![DOVECOT_log](https://github.com/Correba/HE202271/assets/132346999/174f81e5-3cb1-4796-884c-acb756d3f7bd)
   
-
+Le fichier de log correspondant au service DOVECOT indique que l'erreur est dut a une absence de permissions ce qui empêche le service de consulter les mail des différents utilisateur sur le serveur.
   
 **Conclusion**  
-Les deux clients sont capables de d'envoyé des mail à travers des requêtes SMTP mais n'arrive pas à recevoir leur mail stocké sur le serveur mail. Le serveur est à l'écoute sur le port 110 (POP) et 143 (IMAP) donc le problème le plus probables est une erreur d'accèss ou de permissions.  
+Les deux clients sont capables d'envoyé des mail à travers des requêtes SMTP mais n'arrive pas à recevoir leur mail stocké sur le serveur mail. Le serveur est à l'écoute sur le port 110 (POP) et 143 (IMAP) et donc est bien démarré. Le raison du problème est que le service n'a pas les permissions nécessaire pour accéder au /var/mail qui contient les mail des utilisateur.  
   
 ## Description du problème
-Le serveur mail n'a pas les permissions mail qui devrait lui permettre d'accéder au inbox de chacun des utilisateur et donc ne peut pas récupérer les mail stocké sur le serveur.  
+Le serveur mail n'a pas les permissions mail qui devrait lui permettre d'accéder au INBOX de chacun des utilisateur et donc ne peut pas récupérer les mail stocké sur le serveur.  
   
 * Fichier main.cf
   
 ![conf_error](https://github.com/Correba/HE202271/assets/132346999/962e5c19-6fe6-44e8-9223-bb46705bbf29)
-
+  
+Le fichier de configuration de DOVECOT n'inclus pas la commande indiquant que le service a les permissions d'accès du group mail.
   
 ## Proposition de solution
 **Solution**  
@@ -110,7 +117,10 @@ Le serveur mail n'a pas les permissions mail qui devrait lui permettre d'accéde
   
 ![DOVECOT_correct_client-1](https://github.com/Correba/HE202271/assets/132346999/9925bc60-f83c-4394-922d-b74042ae4422)
   
+Le client-1 démarre une requête IMAP sur le port 143 dans le but de récupéré le contenu de la INBOX de l'utilisateur. Cette fois le serveur n'envoie pas de message d'erreur mais envoie les informations sur le INBOX de l'utilisateur. La requête IMAP à réussi.
+  
 * Requête IMAP client-2
   
 ![DOVECOT_correct_client-2](https://github.com/Correba/HE202271/assets/132346999/b6943acc-ff37-410e-8e88-d42741f79c06)
   
+Le client-1 démarre une requête IMAP sur le port 143 dans le but de récupéré le contenu de la INBOX de l'utilisateur. Cette fois le serveur n'envoie pas de message d'erreur mais envoie les informations sur le INBOX de l'utilisateur. La requête IMAP à réussi.
