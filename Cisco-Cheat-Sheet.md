@@ -174,9 +174,8 @@ copy run start
 ## STP  
 enable  
 configure terminal  
-hostname ABCDEFG
-spanning-tree vlan XX root {primary | secondary}
-  
+hostname ABCDEFG  
+spanning-tree vlan XX root {primary | secondary}  
 end  
 copy run start  
   
