@@ -168,6 +168,14 @@ vtp mode {client | server | transparent} :
 * client : Copie les info vlan du serveur
 * server : Envoie ces info vlan au client
 * transparent : Laisse passer les requête vtp (ne participe pas interaction VTP)  
+end  
+copy run start  
+  
+## STP  
+enable  
+configure terminal  
+hostname ABCDEFG
+spanning-tree vlan XX root {primary | secondary}
   
 end  
 copy run start  
