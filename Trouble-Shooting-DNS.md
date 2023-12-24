@@ -2,19 +2,28 @@
 ## Collecte de symptômes
 **Commande**  
 * **dig www.google.com :** Cette commande est utilisé pour vérifier le bon fonctionnement des requêtes DNS.  
-* **Wireshark sur le résolveur :** Wireshark est utilisé pour vérifier que client-1 arrive à communiquer avec le résolveur et que la requête DNS fonctionne correctement.  
 * **ping 192.168.0.1 :** Cette commande est utilisé pour vérifier que le résolveur est contactable par client-1.  
+* **Wireshark sur le résolveur:** Wireshark est utilisé pour vérifier que client-1 arrive à communiquer avec le résolveur et que la requête DNS fonctionne correctement.  
+* **Wireshark sur le client:** Wireshark est utilisé pour regarder le contenu d'une communication DORA entre client-1 et le serveur DHCP.  
   
 **Résultat**  
+* dig et ping vers www.google.com  
+  
+Un ping et un dig vers www.google.com sont effectué depuis client-1 dans le but de vérifier le fonctionnement du résolveur pour des requêtes vers internet. Aucune de ces deux commandes aboutisse renvoyant un message d'erreur qui semble indiquer que le client n'arrive pas a atteindre un serveur DNS. Un ping est effectué vers 192.168.0.1 (le résolveur) qui réussis indiquant que le résolveur est bien joignable.  
   
 ![dns_unknown_error](https://github.com/Correba/HE202271/assets/132346999/adfd05ab-9317-4a86-8396-fa6ba6525415)
+  
+* Wireshark sur le serveur DHCP
+  
+Une requête DHCP est envoyé depuis le client-1 et en utilisant wireshark. La réponse envoyé par le serveur DHCP ne semble pas contenir d'information sur un serveur DNS a utilisé lors de requêtes DNS de la part du client-1.  
+  
 ![DORA_error](https://github.com/Correba/HE202271/assets/132346999/0f5d9ca7-1826-4987-a8b3-3a834e3d1860)
   
 **Conclusion**  
-Le client-1 sait contacter le résolveur mais lors d'une requête DNS il ne semble pas savoir à quel adresse il doit communiquer ça demande. Le résolveur ne reçois jamais aucune requête et le client-1 affiche un message d'erreur indiquant qu'aucun serveur n'est joignable.
+Le client-1 sait contacter le résolveur mais lors d'une requête DNS il ne semble pas savoir à quel adresse il doit communiquer ça demande. Le résolveur ne reçois jamais aucune requête et le client-1 affiche un message d'erreur indiquant qu'aucun serveur n'est joignable. Ce message d'erreur vient du fait que le serveur DHCP ne communique jamais l'adresse du résolveur au client-1.  
   
 ## Description du problème  
-Le client-1 ne semble pas identifier le résolveur comme étant le serveur à contacter lors d'une requête DNS. L'erreur la plus probable est que le serveur DHCP ne connais pas l'adresse du résolveur dut à une mauvaise configuration.  
+Le client-1 ne semble pas identifier le résolveur comme étant le serveur à contacter lors d'une requête DNS. Ce problème vient du fait que le serveur DHCP n'a pas communiquer l'adresse du résolveur. En regardant le contenu du fichier de configuration du serveur DHCP on peut voir que la commande permettant d'indiquer l'adresse d'un serveur DNS est manquante.
   
 ![dhcp_error](https://github.com/Correba/HE202271/assets/132346999/b5f87e94-c2a8-4054-9d86-fd3c102e9752)
   
@@ -24,10 +33,19 @@ Le client-1 ne semble pas identifier le résolveur comme étant le serveur à co
 * Test dig www.google.com pour assurer que client-1 envoie les requêtes DNS au résolveur  
 * Wireshark sur le résolveur pour vérifier que le résolveur reçois et réponds à la requête DNS  
   
-**Résultat**  
-  
 ![dhcp_correct](https://github.com/Correba/HE202271/assets/132346999/48751f6b-0cfd-46e5-88ca-539efbcfd044)
+  
+**Résultat**  
+* Nouvelle requête DHCP
+  
+Une nouvelle requête DHCP est faite depuis client-1 et cette fois ci l'adresse du résolveur (192.168.0.1) fait partie de la réponse envoyé par le serveur DHCP.
+  
 ![dns_unknown_correction](https://github.com/Correba/HE202271/assets/132346999/b2684b34-629c-4726-9174-b5530bf4f33f)
+  
+* dig www.google.com et trace wireshark
+  
+Une requête DNS est effectué vers www.google.com et arrive correctement au résolveur. Le résolveur ne connais pas l'adresse de www.google.com et donc démarre une requête recursive vers un serveur root (.) en utilisant le protocole UDP. La réponse venant du serveur root est trop grande pour le protocole UDP et donc le résolveur démarre une connection TCP (three-way handshake). Cette fois-ci il reçois la réponse complète et connais maintenant les adresse de serveur google.com. Le résolveur effectue la même requête avec le serveur google.com jusqu'à obtenir l'adresse de www.google.com et ainsi répondre au client-1 avec l'adresse demander.
+  
 ![dig_correct](https://github.com/Correba/HE202271/assets/132346999/713337c4-1a4e-4e74-8875-90ee604bfdff)
 ![dig_full_request](https://github.com/Correba/HE202271/assets/132346999/957c9c81-2bc5-467c-acd0-5e627ad0e112)
   
