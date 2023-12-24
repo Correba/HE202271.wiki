@@ -15,6 +15,7 @@ Le client-1 sait contacter le résolveur mais lors d'une requête DNS il ne semb
   
 ## Description du problème  
 Le client-1 ne semble pas identifier le résolveur comme étant le serveur à contacter lors d'une requête DNS. L'erreur la plus probable est que le serveur DHCP ne connais pas l'adresse du résolveur dut à une mauvaise configuration.  
+  
 ![dhcp_error](https://github.com/Correba/HE202271/assets/132346999/b5f87e94-c2a8-4054-9d86-fd3c102e9752)
   
 ## Proposition de solution
@@ -48,6 +49,7 @@ Le client sait contacter le résolveur et sait effectué des requêtes DNS cepen
   
 ## Description du problème
 Le résolveur ne semble pas savoir que le SOA est responsable des information sur la zone formation.lab. Le plus probable est que le résolveur est mal configuré.  
+  
 ![resolver_conf_error](https://github.com/Correba/HE202271/assets/132346999/5242a4f1-7b64-44ee-8110-84d7c381125c)
   
 ## Proposition de solution
@@ -92,6 +94,7 @@ Le résolveur reçois bien la requête et contacte bien le SOA pour obtenir une 
   
 ## Description du problème  
 Le SOA ne semble pas pouvoir chargé la zone formation.lab au démarrage du service DNS. L'erreur la plus probable est une mauvaise configuration du fichier de zone de formation.lab.  
+  
 ![forward_error](https://github.com/Correba/HE202271/assets/132346999/5ca312bb-7e4a-4514-aed8-7108f81c8b86)
   
 ## Proposition de solution
