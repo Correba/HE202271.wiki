@@ -52,21 +52,28 @@ Une requête DNS est effectué vers www.google.com et arrive correctement au ré
 # Fichier 2
 ## Collecte de symptômes
 **Commande**  
-* **dig www.google.com :** Test du fonctionnement d'une requête DNS vers le résolveur.  
-* **dig resolver.formation.lab :** Test du fonctionnement d'une requête DNS sur le domaine formation.lab (interne).  
-* **dig dhcpd.formation.lab :** Deuxième test pour vérifier que le problème ne vient pas seulement de une adresse.  
+* **dig www.google.com :** Test du fonctionnement d'une requête DNS vers une adresse sur internet (externe).  
+* **dig www.formation.lab :** Test pour vérifier d'une requête DNS vers le domaine formation.lab (interne).  
 * **Wireshark sur le résolveur :** Wireshark est utilisé pour vérifier l'état complet des requêtes client-serveur (client-1 vers résolveur).  
   
 **Résultat**  
+* dig www.google.com
+  
+Le client-1 effectue une requête DNS pour l'adresse www.google.com. Le résolveur ne connais pas l'adresse de www.google.com et donc démarre une requête recursive vers un serveur root (.) en utilisant le protocole UDP. La réponse venant du serveur root est trop grande pour le protocole UDP et donc le résolveur démarre une connection TCP (three-way handshake). Cette fois-ci il reçois la réponse complète et connais maintenant les adresse de serveur google.com. Le résolveur effectue la même requête avec le serveur google.com jusqu'à obtenir l'adresse de www.google.com et ainsi répondre au client-1 avec l'adresse demander.
   
 ![internet](https://github.com/Correba/HE202271/assets/132346999/0466e1b7-556a-4c6a-8712-d4949c849861)
+  
+* dig www.formation.lab
+  
+Le client-1 effectue une requête DNS pour l'adresse www.formation.lab. Le résolveur ne connais pas l'adresse de www.formation.lab et donc démarre une requête recursive vers un serveur root (.) en utilisant le protocole UDP. Ceci est une erreur, le domaine formation.lab est un domaine du réseau interne et donc le résolveur devrait envoyé ça requête au SOA. Une fois tous les serveurs root testé et un message indiquant qu'aucun serveur ne connais le domaine, le résolveur envoie cette réponse au client-1.
+  
 ![dig_error](https://github.com/Correba/HE202271/assets/132346999/15b73e18-5cd8-4892-a49d-e7643b405797)
   
 **Conclusion**  
-Le client sait contacter le résolveur et sait effectué des requêtes DNS cependant si la requête est pour le domaine formation.lab (interne) le résolveur ne trouve pas la réponse.  
+Le client sait contacter le résolveur et sait effectué des requêtes DNS cependant si la requête est pour le domaine formation.lab (interne) le résolveur envoie ces requêtes au serveur root connus et non au SOA.  
   
 ## Description du problème
-Le résolveur ne semble pas savoir que le SOA est responsable des information sur la zone formation.lab. Le plus probable est que le résolveur est mal configuré.  
+Le résolveur n'envoie aucune requête pour le domaine formation.lab au SOA responsable de ce domaine. La cause la plus probable de cette erreur est une mauvaise configuration du résolveur. En regardant le contenu du fichier de configuration du résolveur on peut voir que la commande indiquant que le SOA est responsable du domaine formation.lab n'est pas présente.  
   
 ![resolver_conf_error](https://github.com/Correba/HE202271/assets/132346999/5242a4f1-7b64-44ee-8110-84d7c381125c)
   
@@ -74,55 +81,87 @@ Le résolveur ne semble pas savoir que le SOA est responsable des information su
 **Solution**  
 Ajout des lignes suivante dans le fichier de configuration du résolveur:  
   
+* zone forward  
 `zone "formation.lab." IN {`  
-`type forward;`  
-`forwarders { 192.168.0.2; };`  
-`forward only;`  
+`    type forward;`  
+`    forwarders { 192.168.0.2; };`  
+`    forward only;`  
 `};`  
+* zone reverse  
 `zone "0.168.192.in-addr.arpa." IN {`  
-`type forward;`  
-`forwarders { 192.168.0.2; };`  
-`forward only;`  
+`    type forward;`  
+`    forwarders { 192.168.0.2; };`  
+`    forward only;`  
 `};`  
-  
-Test dig resolver.formation.lab et dig dhcpd.formation.lab pour vérifier le bon fonctionnement des requêtes DNS pour le domaine formation.lab.
-  
-**Résultat**  
   
 ![resolver_conf_correct](https://github.com/Correba/HE202271/assets/132346999/4728148c-2f0d-49ef-8360-0bc8ecc47aa7)
+  
+**Résultat**  
+* dig www.formation.lab
+  
+Cette fois-ci quand client-1 effectue une requête DNS pour l'adresse www.formation.lab le résolveur envoie ça requête au SOA en utilisant le protocole UDP. Le SOA réponds lui aussi en utilisant le protocole UDP et vu que la réponse est suffisamment petite pour être envoyer complètement en un seul message aucune demande de connection (TCP) n'est demandé. Le résolveur envoie l'adresse reçu du SOA au client-1 terminant ainsi la requête DNS.
+  
 ![dig_correct](https://github.com/Correba/HE202271/assets/132346999/3dfc768e-9585-4713-a0ad-db44c48a5804)
   
 # Fichier 3
 ## Collecte de symptômes
 **Commande**  
-* **dig resolver.formation.lab :** Test pour vérifier le fonctionnement des requêtes DNS.  
-* **Wireshark sur le résolveur :** Wireshark est utilisé vérifier la commmunication client-serveur et la réponse renvoyé.  
-* **Log SOA :** Les log du SOA sont utilisé pour trouver le message d'erreur renvoyé au démarage du service DNS.  
+* **dig www.google.com :** Test pour vérifier le fonctionnement des requêtes DNS pour le réseau publique.
+* **dig www.formation.lab :** Test pour vérifier le fonctionnement des requêtes DNS pour le réseau privé.  
+* **Wireshark sur le résolveur :** Wireshark est utilisé vérifier la communication client-serveur et la réponse renvoyé.  
+* **Fichier de configuration du SOA :** Ce fichier est utilisé pour vérifier si le problème vient d'une mauvaise configuration du serveur DNS.
+* **Log SOA :** Les log du SOA sont utilisé pour trouver le message d'erreur renvoyé au démarrage du service DNS.  
   
 **Résultat**  
+* dig www.google.com
+  
+Le client-1 effectue une requête DNS pour l'adresse www.google.com. Le résolveur ne connais pas l'adresse de www.google.com et donc démarre une requête recursive vers un serveur root (.) en utilisant le protocole UDP. La réponse venant du serveur root est trop grande pour le protocole UDP et donc le résolveur démarre une connection TCP (three-way handshake). Cette fois-ci il reçois la réponse complète et connais maintenant les adresse de serveur google.com. Le résolveur effectue la même requête avec le serveur google.com jusqu'à obtenir l'adresse de www.google.com et ainsi répondre au client-1 avec l'adresse demander.
   
 ![internet](https://github.com/Correba/HE202271/assets/132346999/d4244393-832d-4c09-8eff-00e2b990dd73)
+  
+* dig www.formation.lab
+  
+Le client-1 effectue une requête DNS pour l'adresse www.formation.lab. Le résolveur ne connais pas l'adresse de www.formation.lab et donc envoie une requête au SOA responsable de ce domaine. Le SOA renvoie un message d'erreur indiquant une erreur interne au serveur.
+  
 ![dig_error](https://github.com/Correba/HE202271/assets/132346999/cb1de165-7112-4edd-b5fe-eb5fa440eb6e)
-![resolv_conf](https://github.com/Correba/HE202271/assets/132346999/e37b435c-f467-46f5-ac69-189cfe3938fb)
+  
+* fichier de configuration du SOA
+  
+Le fichier de configuration du SOA semble être correcte et ne nécessite donc aucune modification.
+  
 ![soa_conf](https://github.com/Correba/HE202271/assets/132346999/2cd7d87b-48dd-45b5-bf9a-f310c8ed7a2c)
+  
+* log du SOA
+  
+Dans les logs on peut voir un message d'erreur indiquant que la zone formation.lab n'a pas été chargé au démarrage du service DNS. Le message indique aussi que soa.formation.lab.formation.lab ne contient aucune adresse ipv4 ou ipv6. Le nom du domaine ne devrait pas apparaître deux fois dans les infos de zones du domaine formation.lab.
+  
 ![soa_log_error](https://github.com/Correba/HE202271/assets/132346999/72767d90-20d2-459f-83cd-a3dd4091c4b5)
   
 **Conclusion**  
-Le résolveur reçois bien la requête et contacte bien le SOA pour obtenir une réponse sur le domaine formation.lab mais reçois un message d'erreur de la part du SOA.  
+Le résolveur reçois bien la requête et contacte bien le SOA pour obtenir une réponse sur le domaine formation.lab mais reçois un message d'erreur de la part du SOA indiquant un problème de chargement de la zone formation.lab.  
   
 ## Description du problème  
-Le SOA ne semble pas pouvoir chargé la zone formation.lab au démarrage du service DNS. L'erreur la plus probable est une mauvaise configuration du fichier de zone de formation.lab.  
+Le SOA ne semble pas pouvoir chargé la zone formation.lab au démarrage du service DNS. La cause de cette erreur est une mauvaise configuration du fichier de zone correspondant a formation.lab. Le SOA considère les informations encoder pour le domaine comme des informations correspondant un hôtes et donc le rajoute le nom du domaine a la fin.  
   
 ![forward_error](https://github.com/Correba/HE202271/assets/132346999/5ca312bb-7e4a-4514-aed8-7108f81c8b86)
   
 ## Proposition de solution
 **Solution**  
-Le problème était que la zone ne finissais pas avec un . ce qui causait le service d’ajouter formation.lab a la fin de chaque adresse (soa.formation.lab.formation.lab). Ajout d’un  . a la fin de l'adresse du domaine (soa.formation.lab → soa.formation.lab.).
-  
-**Résultat**  
+Le problème est que la zone ne finissais pas avec un . ce qui causait le service d’ajouter formation.lab a la fin de chaque adresse (soa.formation.lab.formation.lab). Ajout d’un  . a la fin de l'adresse du domaine (soa.formation.lab → soa.formation.lab.).
   
 ![forward_correct](https://github.com/Correba/HE202271/assets/132346999/8f481065-4cae-4a92-a80a-0dd440f9ee07)
+  
+**Résultat**  
+* log du SOA
+  
+Cette fois la zone formation.lab a été chargé correctement au démarrage du service DNS.
+  
 ![soa_log_correct](https://github.com/Correba/HE202271/assets/132346999/c11d1e82-68e2-4f1e-b56f-37eea133516c)
+  
+* dig www.formation.lab
+  
+Cette fois-ci quand client-1 effectue une requête DNS pour l'adresse www.formation.lab le résolveur envoie ça requête au SOA en utilisant le protocole UDP. Le SOA réponds lui aussi en utilisant le protocole UDP et vu que la réponse est suffisamment petite pour être envoyer complètement en un seul message aucune demande de connection (TCP) n'est demandé. Le résolveur envoie l'adresse reçu du SOA au client-1 terminant ainsi la requête DNS.
+  
 ![dig_correct](https://github.com/Correba/HE202271/assets/132346999/d09816c2-9447-4c00-843b-7fbbfcb9f65a)
 
   
