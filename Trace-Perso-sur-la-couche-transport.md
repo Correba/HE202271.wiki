@@ -158,7 +158,26 @@ Les données sont transmises et le serveur souhaite fermer la connexion TCP avec
   
 # Analyse trace UDP  
   
+La trace suivante est une requête DNS entre un serveur DNS et un client. Le client commence par envoyé une requête DNS en utilisant le protocole UDP au serveur. L’en-tête du protocole UDP est relativement simple comparer a celui de TCP et donc ne contient pas autant de champ. Dans cette trace wireshark on peut voir les ports source et destination ainsi que le champ checksum et length du protocole UDP.
+
+**Paquet n°1 :**  
+- **Objectif :** Demande l'addresse ipv4 pour l'addresse portail.ephec.be
+- **Contenu :**
+  - **port source :** Le port du client est 64992
+  - **port destination :** Le port du serveur est 53 (port standard pour un serveur DNS)
+  - **length :** Ce champ indique la longueur du segments et ne peut pas dépassé 64k octets. Dans ce cas si la requête DNS a une longueur de 42 octets.
+  - **checksum :** Ce champ permet de vérifier que les données ne soit pas corrompue lors de la transmission mais n'assure pas l'arriver des données.
+- **Explication :** Le client envoie une requête courte au serveur demandant d'obtenir l'addresse ipv4 de portail.ephec.be. Cette requête ne nécessite aucune connectivité ou de fiabilité et n'est pas de grande taille d'où le choix du protocole UDP.
+  
 ![UDP_Trace_1](https://github.com/Correba/HE202271/assets/132346999/a9642d8a-b961-48ff-b9b9-52613a5eb308)  
+  
+- **Objectif :** Réponse a la requête DNS du client
+- **Contenu :**
+  - **port source :** Le port du serveur est 53 (port standard pour un serveur DNS)
+  - **port destination :** Le port du client est 64992
+  - **length :** Ce champ indique la longueur du segments et ne peut pas dépassé 64k octets. Dans ce cas si la requête DNS a une longueur de 215 octets.
+  - **checksum :** Ce champ permet de vérifier que les données ne soit pas corrompue lors de la transmission mais n'assure pas l'arriver des données.
+- **Explication :** Le serveur DNS réponds avec les informations correspondante à la requête, 3 alias de portail.ephec.be (CNAME) et l'addresse ipv4 demandé (40.112.93.201). Comme la requête n'était pas plus grande que 64k elle a pu être transmise en utilisant le protocole UDP.
   
 ![UDP_Trace_2](https://github.com/Correba/HE202271/assets/132346999/0b8998e9-3383-4a05-9a2c-84d89e896e0e)  
   
