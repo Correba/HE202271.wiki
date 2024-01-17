@@ -95,11 +95,11 @@ ip access-list {standard | extended} ABCDEFG (named)
 {permit | deny} **PROTOCOL** [host (no wildcard)] **IP_SOURCE** [host (no wildcard)] **IP_DESTINATION** {eq | gt | ...} [port] (extended named)  
 interface **INTERFACE**  
 ip address X.X.X.X X.X.X.X  
-ip access-group XXXXX {in | out}  
+access-group XXXXX {in | out}  
 no shutdown  
 exit  
 line vty 0 15  
-ip access-class XXXXX {in | out}  
+access-class XXXXX {in | out}  
 end  
 copy run start  
   
