@@ -1,5 +1,5 @@
 # Router
-## IP
+## IPv4
 enable  
 configure terminal  
 hostname ABCDEFG  
@@ -9,6 +9,18 @@ login [local]
 interface **INTERFACE**  
 ip address X.X.X.X X.X.X.X  
 no shutdown  
+end  
+copy run start  
+  
+##IPv6
+enable  
+configure terminal  
+hostname ABCDEFG  
+ipv6 unicast-routing   
+int **INTERFACE**  
+ipv6 address X::X/64  
+ipv6 address X::X link-local  
+no shut  
 end  
 copy run start  
   
@@ -67,6 +79,33 @@ auto-cost reference-bandwidth 1000
 default-information originate  
 network X.X.X.X X.X.X.255 area X  
 passive-interface **INTERFACE**  
+end  
+copy run start  
+  
+### EIGRP IPv4
+enable  
+configure terminal  
+hostname ABCDEFG  
+router eigrp X  
+network X.X.X.X X.X.X.255  
+passive-interface **INTERFACE**  
+redistribute static (share static routes)
+end  
+copy run start  
+  
+### EIGRP IPv6
+enable  
+configure terminal  
+hostname ABCDEFG  
+ipv6 unicast-routing  
+ipv6 router eigrp X  
+redistribute static (share static routes)  
+no shut  
+int **INTERFACE**  
+ipv6 address X::X/64  
+ipv6 eigrp X  
+ipv6 address X::X link-local  
+no shut  
 end  
 copy run start  
   
