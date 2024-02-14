@@ -16,7 +16,8 @@ copy run start
 enable  
 configure terminal  
 hostname ABCDEFG  
-ipv6 unicast-routing   
+ipv6 unicast-routing  
+ipv6 route X::X/X **INTERFACE_OUT** (static route)   
 int **INTERFACE**  
 ipv6 address X::X/64  
 ipv6 address X::X link-local  
@@ -98,6 +99,7 @@ enable
 configure terminal  
 hostname ABCDEFG  
 ipv6 unicast-routing  
+ipv6 route X::X/X **INTERFACE_OUT** (static route)   
 ipv6 router eigrp X  
 redistribute static (share static routes)  
 no shut  
