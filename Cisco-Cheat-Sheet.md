@@ -89,7 +89,7 @@ hostname ABCDEFG
 router eigrp X  
 network X.X.X.X X.X.X.255  
 passive-interface **INTERFACE**  
-redistribute static (share static routes)
+redistribute static (share static routes)  
 end  
 copy run start  
   
