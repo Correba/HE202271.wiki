@@ -12,7 +12,7 @@ no shutdown
 end  
 copy run start  
   
-##IPv6
+## IPv6
 enable  
 configure terminal  
 hostname ABCDEFG  
