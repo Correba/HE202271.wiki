@@ -19,7 +19,7 @@ hostname ABCDEFG
 ipv6 unicast-routing  
 ipv6 route X::X/X **INTERFACE_OUT** (static route)   
 int **INTERFACE**  
-ipv6 address X::X/64  
+ipv6 address X::X/X  
 ipv6 address X::X link-local  
 no shut  
 end  
@@ -124,7 +124,7 @@ ipv6 router eigrp X
 redistribute static (share static routes)  
 no shut  
 int **INTERFACE**  
-ipv6 address X::X/64  
+ipv6 address X::X/X  
 ipv6 eigrp X  
 ipv6 address X::X link-local  
 no shut  
@@ -150,12 +150,16 @@ copy run start
 enable  
 configure terminal  
 hostname ABCDEFG  
+ipv6 local pool ABCDEFG X::/X X (STATEFUL)  
 ipv6 dhcp pool ABCDEFG  
 domain-name formation.lab  
-dns-server 2001:DB8:CAFE:1::1  
+dns-server X::X  
+prefix-delegation pool ABCDEFG (STATEFUL)  
+address prefix X::/X lifetime 2592000 604800 (STATEFUL)  
 int **INTERFACE**  
 ipv6 dhcp server ABCDEFG  
 ipv6 nd other-config-flag (STATELESS)  
+ipv6 nd managed-config-flag (STATEFUL)  
 end  
 copy run start  
   
