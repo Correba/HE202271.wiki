@@ -57,7 +57,7 @@ end
 copy run start  
 
 ## Routing
-### RIP
+### RIP IPv4
 enable  
 configure terminal  
 hostname ABCDEFG  
@@ -70,7 +70,16 @@ passive-interface **INTERFACE**
 end  
 copy run start  
   
-### OSPF
+### RIP IPv6
+enable  
+configure terminal  
+hostname ABCDEFG  
+int **INTERFACE**  
+ipv6 rip ABCDEFG enable  
+end  
+copy run start  
+  
+### OSPF IPv4
 enable  
 configure terminal  
 hostname ABCDEFG  
@@ -80,6 +89,17 @@ auto-cost reference-bandwidth 1000
 default-information originate  
 network X.X.X.X X.X.X.255 area X  
 passive-interface **INTERFACE**  
+end  
+copy run start  
+  
+### OSPF IPv6
+enable  
+configure terminal  
+hostname ABCDEFG  
+ipv6 router ospf X  
+router-id X.X.X.X  
+int **INTERFACE**  
+ipv6 ospf X area X  
 end  
 copy run start  
   
@@ -111,7 +131,7 @@ no shut
 end  
 copy run start  
   
-## DHCP
+## DHCP IPv4
 enable  
 configure terminal  
 hostname ABCDEFG  
@@ -123,6 +143,19 @@ network X.X.X.X X.X.X.X
 default-router X.X.X.X  
 dns-server X.X.X.X  
 domain-name ABCD.EFG  
+end  
+copy run start  
+  
+## DHCP IPv6
+enable  
+configure terminal  
+hostname ABCDEFG  
+ipv6 dhcp pool ABCDEFG  
+domain-name formation.lab  
+dns-server 2001:DB8:CAFE:1::1  
+int **INTERFACE**  
+ipv6 dhcp server ABCDEFG  
+ipv6 nd other-config-flag (STATELESS)  
 end  
 copy run start  
   
