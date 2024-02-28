@@ -153,8 +153,7 @@ hostname ABCDEFG
 ipv6 local pool ABCDEFG X::/X X (STATEFUL)  
 ipv6 dhcp pool ABCDEFG  
 domain-name formation.lab  
-dns-server X::X  
-prefix-delegation pool ABCDEFG (STATEFUL)  
+dns-server X::X   
 address prefix X::/X lifetime 2592000 604800 (STATEFUL)  
 int **INTERFACE**  
 ipv6 dhcp server ABCDEFG  
