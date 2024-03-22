@@ -188,7 +188,7 @@ interface **interface 1**
 ipv6 enable  
 ipv6 address X::X/X  
 no shut  
-interface **interface 2**
+interface **interface 2**  
 ip address X.X.X.X X.X.X.X  
 no shut  
 int tunX  
