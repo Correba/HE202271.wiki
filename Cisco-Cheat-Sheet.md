@@ -180,6 +180,26 @@ access-class XXXXX {in | out}
 end  
 copy run start  
   
+## tunnel
+enable  
+configure terminal  
+hostname ABCDEFG  
+interface **interface 1**  
+ipv6 enable  
+ipv6 address X::X/X  
+no shut  
+interface **interface 2**
+ip address X.X.X.X X.X.X.X  
+no shut  
+int tunX  
+tunnel mode ipv6ip [isatap]  
+tunnel source **interface 2**  
+ipv6 address 3ffe::X/X  
+tunnel destination X.X.X.X  
+ipv6 route X::X/X 3ffe::X  
+end  
+copy run start  
+  
 # Switch
 ## IP
 enable  
