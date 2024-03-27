@@ -9,7 +9,7 @@ configure terminal
 hostname ABCDEFG  
 line console 0  
 password ABCDEFG  
-login [local]  
+login [local] (login utilise la valeur de password alors que login local utilise la valuer de username secret)  
 interface **INTERFACE**  
 ip address X.X.X.X X.X.X.X  
 no shutdown  
@@ -170,17 +170,17 @@ copy run start
 enable  
 configure terminal  
 hostname ABCDEFG  
-access-list XX {permit | deny} **IP_SOURCE** (non-named)  
-ip access-list {standard | extended} ABCDEFG (named)  
-{permit | deny} [host (no wildcard)] X.X.X.X X.X.X.255 (standard named)  
-{permit | deny} **PROTOCOL** [host (no wildcard)] **IP_SOURCE** [host (no wildcard)] **IP_DESTINATION** {eq | gt | ...} [port] (extended named)  
+access-list XX { permit | deny } **IP_SOURCE** (non-named)  
+ip access-list { standard | extended } ABCDEFG (named)  
+{ permit | deny } [host (no wildcard)] X.X.X.X X.X.X.255 (standard named)  
+{ permit | deny } **PROTOCOL** [host (no wildcard)] **IP_SOURCE** [host (no wildcard)] **IP_DESTINATION** { eq | gt | ... } [port] (extended named)  
 interface **INTERFACE**  
 ip address X.X.X.X X.X.X.X  
-access-group XXXXX {in | out}  
+access-group XXXXX { in | out }  
 no shutdown  
 exit  
 line vty 0 15  
-access-class XXXXX {in | out}  
+access-class XXXXX { in | out }  
 end  
 copy run start  
   
@@ -249,7 +249,7 @@ configure terminal
 hostname ABCDEFG  
 line console 0  
 password ABCDEFG  
-login [local]  
+login [local] (login utilise la valeur de password alors que login local utilise la valuer de username secret)  
 ip default-gateway X.X.X.X  
 interface vlan X  
 ip address X.X.X.X X.X.X.X  
@@ -303,7 +303,7 @@ vtp version 2
 vtp password ABCDEFG  
 vlan XX  
 name ABCDEFG  
-vtp mode {client | server | transparent} :  
+vtp mode { client | server | transparent } :  
 * client : Copie les info vlan du serveur
 * server : Envoie ces info vlan au client
 * transparent : Laisse passer les requête vtp (ne participe pas interaction VTP)  
@@ -314,7 +314,7 @@ copy run start
 enable  
 configure terminal  
 hostname ABCDEFG  
-spanning-tree vlan XX root {primary | secondary}  
+spanning-tree vlan XX root { primary | secondary }  
 end  
 copy run start  
   
@@ -341,7 +341,7 @@ username ABCDEFG secret ABCDEFG
 ip domain-name ABCD.EFG  
 line vty 0 X  
 password ABCDEFG  
-login [local]  
+login [local] (login utilise la valeur de password alors que login local utilise la valuer de username secret)  
 transport input ssh  
 exit  
 crypto key generate rsa  
