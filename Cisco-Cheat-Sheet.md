@@ -184,11 +184,11 @@ copy run start
 enable  
 configure terminal  
 hostname ABCDEFG  
-interface **interface 1**  
+interface **INTERFACE 1**  
 ipv6 enable  
 ipv6 address X::X/X  
 no shut  
-interface **interface 2**  
+interface **INTERFACE 2**  
 ip address X.X.X.X X.X.X.X  
 no shut  
 int tunX  
@@ -197,6 +197,21 @@ tunnel source **interface 2**
 ipv6 address 3ffe::X/X  
 tunnel destination X.X.X.X  
 ipv6 route X::X/X 3ffe::X  
+end  
+copy run start  
+  
+## HSRP
+enable  
+configure terminal  
+hostname ABCDEFG  
+int **INTERFACE 1**  
+ip address X.X.X.X X.X.X.X  
+standby version 2  
+standby X ip X.X.X.X  
+standby X priority XX  
+standby X preempt  
+standby X **INTERFACE 2**  
+no shut  
 end  
 copy run start  
   
