@@ -215,6 +215,29 @@ no shut
 end  
 copy run start  
   
+## Etherchannel
+### LACP
+enable  
+configure terminal  
+hostname ABCDEFG  
+int **INTERFACE**  
+switchport mode trunk | no switchport | switchport mode access (access avec même vlan)  
+channel-protocol lacp (pas obligatoire)  
+channel-group X mode active  
+end  
+copy run start  
+  
+### PAgP
+enable  
+configure terminal  
+hostname ABCDEFG  
+int **INTERFACE**  
+switchport mode trunk | no switchport | switchport mode access (access avec même vlan)  
+channel-protocol pagp (pas obligatoire)  
+channel-group X mode desirable  
+end  
+copy run start  
+  
 # Switch
 ## IP
 enable  
