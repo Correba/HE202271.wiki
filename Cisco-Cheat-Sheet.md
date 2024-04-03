@@ -214,7 +214,7 @@ standby version 2
 standby X ip X.X.X.X  
 standby X priority XX  
 standby X preempt  
-standby X **INTERFACE 2**  
+standby X track **INTERFACE 2**  
 no shut  
 end  
 copy run start  
