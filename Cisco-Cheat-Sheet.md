@@ -125,6 +125,7 @@ hostname ABCDEFG
 ipv6 unicast-routing  
 ipv6 route X::X/X **INTERFACE_OUT** (static route)   
 ipv6 router eigrp X  
+eigrp router-id X.X.X.X  
 redistribute static (share static routes)  
 no shut  
 int **INTERFACE**  
