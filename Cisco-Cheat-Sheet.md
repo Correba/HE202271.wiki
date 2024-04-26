@@ -354,3 +354,44 @@ channel-group X mode desirable
 end  
 copy run start  
   
+## NTP
+enable  
+configure terminal  
+hostname ABCDEFG  
+ntp server X.X.X.X  
+end  
+copy run start  
+  
+## SYSLOG
+enable  
+configure terminal  
+hostname ABCDEFG  
+logging on  
+logging X.X.X.X (adresse du serveur de log)  
+logging trap (envoie des log)  
+end  
+copy run start  
+  
+## AAA
+enable  
+configure terminal  
+hostname ABCDEFG  
+ip domain-name ABCDEFG  
+crypto key generate rsa general-keys modulus 1024  
+ip ssh version 2  
+aaa new-model  
+aaa authentication login default group radius local-case enable (radius -> local sensitive a la case -> enable)  
+aaa authorization exec default group radius (autorise shell)  
+aaa authorization network default group radius (autorize les accèss au config réseau)  
+aaa accounting exec default start-stop group radius (log les accèss a shell)  
+username ABCDEFG secret ABCDEFG  
+enable secret ABCDEFG  
+radius server ABCDEFG  
+address ipv4 X.X.X.X auth-port 1812  
+key ABCDEFG  
+line vty 0 15  
+transport input ssh  
+login authentication default  
+end  
+copy run start  
+  
