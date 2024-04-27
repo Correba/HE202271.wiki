@@ -395,3 +395,13 @@ login authentication default
 end  
 copy run start  
   
+## SNMP
+### SNMPv2
+enable  
+configure terminal  
+hostname ABCDEFG  
+snmp-server community ABCDEFG ro (Read Only)  
+snmp-server community ABCDEFG rw (Read Write)  
+end  
+copy run start  
+
