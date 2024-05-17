@@ -1,6 +1,6 @@
 * (Ceci est un commentaire)
 * [Ceci est une option non obligatoire]
-* [Ceci est une liste de choix obligatoire]
+* {Ceci est une liste de choix obligatoire}
   
 # Router
 ## IPv4
